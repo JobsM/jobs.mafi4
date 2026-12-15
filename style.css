@@ -233,7 +233,10 @@ body {
     color: var(--accent) !important;
 }
 
-.dropdown-menu:hover .dropdown-content { display: block; }
+.dropdown-menu.open .dropdown-content { display: block; }
+@media (hover: hover) and (pointer: fine) {
+    .dropdown-menu:hover .dropdown-content { display: block; }
+}
 
 /* TAG PRÉ-VENDA NO NAV */
 .nav-tag-lancamento {

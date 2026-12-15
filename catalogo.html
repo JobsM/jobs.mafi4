@@ -38,7 +38,7 @@
 
         <nav class="header-bottom">
             <div class="dropdown-menu">
-                <a href="#" class="btn-categoria">Categorias &#9662;</a>
+                <a href="#" class="btn-categoria" role="button" aria-haspopup="true" aria-expanded="false">Categorias &#9662;</a>
                 <div class="dropdown-content">
                     <button onclick="filtrarProdutos('todos')">Ver Tudo</button>
                     <button onclick="filtrarProdutos('iphone')">iPhone</button>
@@ -857,6 +857,22 @@
     </a>
 
     <script src="script.js"></script>
+    <script>
+    (function () {
+        var menu = document.querySelector('.dropdown-menu');
+        if (!menu) return;
+        var btn = menu.querySelector('.btn-categoria');
+        function fechar() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var aberto = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        });
+        menu.querySelectorAll('.dropdown-content button').forEach(function (b) { b.addEventListener('click', fechar); });
+        document.addEventListener('click', function (e) { if (!menu.contains(e.target)) fechar(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+    })();
+    </script>
     <script>
         // Ativa filtro via query string (?cat=iphone)
         window.addEventListener('DOMContentLoaded', () => {
