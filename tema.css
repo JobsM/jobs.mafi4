@@ -149,3 +149,7 @@ html[data-tema="escuro"] .brand b span{color:#e0223a}
   .card h3,.titulo-produto{overflow-wrap:anywhere}
 }
 @media(max-width:380px){.card .wa,.card-produto .btn-comprar{font-size:12px!important;padding:9px 8px!important}}
+html[data-tema="escuro"] .reviews{background:transparent}
+html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .est{color:#f0c35a}
+html[data-tema="escuro"] .gbtn a{border-color:#f0c35a;color:#f0c35a}
