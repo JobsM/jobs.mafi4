@@ -187,3 +187,9 @@ html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after
 html[data-tema="claro"] .grid>.card::after{border-color:rgba(214,160,20,.6);box-shadow:0 0 10px rgba(240,190,60,.3)}
 @keyframes luz-borda{0%,100%{opacity:.2}50%{opacity:.8}}
 @media(prefers-reduced-motion:reduce){.brand b::before,.brand b::after{animation:none;opacity:0}.grid>.card::after{animation:none;opacity:.45}}
+html[data-tema="escuro"] .b-conf div{background:#1b1113;border-color:#3a2427}
+html[data-tema="escuro"] .b-conf b,html[data-tema="escuro"] .b-ped h2,html[data-tema="escuro"] .b-ped label{color:#f6eeee}
+html[data-tema="escuro"] .b-conf span,html[data-tema="escuro"] .b-ped p{color:#b9a9ab}
+html[data-tema="escuro"] .b-ped{background:#1b1113}
+html[data-tema="escuro"] .b-ped textarea,html[data-tema="escuro"] .b-ped input{background:#0e0809;border-color:#4a2d30;color:#f6eeee}
+html[data-tema="escuro"] .f-info,html[data-tema="escuro"] .f-info h4{color:#d8cccd}

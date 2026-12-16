@@ -72,6 +72,25 @@
             .b-hero { padding: 40px 0 28px; }
             .oficina-fim { padding: 20px 16px 40px; font-size: 13px; }
         }
+
+        .b-conf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 56px 0 0; }
+        .b-conf div { border: 1px solid #ececf0; border-radius: 18px; padding: 18px; background: #fff; }
+        .b-conf b { display: block; font-size: 16px; margin-bottom: 4px; color: #1d1d1f; }
+        .b-conf span { font-size: 14px; color: #6e6e73; line-height: 1.45; }
+        .b-ped { margin: 48px 0 0; background: #f5f5f7; border-radius: 24px; padding: clamp(24px,4vw,44px); display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(20px,4vw,44px); align-items: center; }
+        .b-ped small { font-weight: 700; color: #b3162b; font-size: 13px; }
+        .b-ped h2 { font-size: clamp(24px,3vw,34px); line-height: 1.1; letter-spacing: -.03em; margin: 6px 0 10px; color: #1d1d1f; }
+        .b-ped p { color: #6e6e73; margin: 0; }
+        .b-ped form { display: grid; gap: 10px; }
+        .b-ped label { font-size: 14px; font-weight: 600; color: #1d1d1f; }
+        .b-ped textarea, .b-ped input { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #d2d2d7; border-radius: 12px; width: 100%; background: #fff; color: #1d1d1f; }
+        .b-ped textarea { min-height: 84px; resize: vertical; }
+        .b-ped button { min-height: 48px; border: 0; border-radius: 999px; background: #b3162b; color: #fff; font-family: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+        .f-info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 40px; text-align: left; max-width: 760px; margin: 0 auto 24px; font-size: 14px; line-height: 1.6; }
+        .f-info h4 { font-size: 14px; margin: 0 0 6px; }
+        .f-info p { margin: 0; }
+        @media (max-width: 900px) { .b-conf { grid-template-columns: repeat(2, 1fr); } .b-ped { grid-template-columns: 1fr; } }
+        @media (max-width: 560px) { .f-info { grid-template-columns: 1fr; } }
     </style>
 <script src="tema.js"></script>
 <link rel="stylesheet" href="tema.css">
@@ -94,8 +113,11 @@
         </div>
         <nav class="header-bottom">
             <a href="index.html">Início</a>
-            <a href="bikes.html">Bikes</a>
+            <a href="index.html#apple">iPhones</a>
             <a href="catalogo.html">Catálogo</a>
+            <a href="seminovos.html">Seminovos</a>
+            <a href="bikes.html">Bikes elétricas</a>
+            <a href="quem-somos.html">Quem somos</a>
             <a href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">Contato</a>
         </nav>
     </header>
@@ -272,6 +294,24 @@
                     </div>
                 </div>
         </div>
+
+        <div class="b-conf" aria-label="Diferenciais Steve Mobile">
+            <div><b>Oficina própria</b><span>Manutenção e peças de reposição com quem vende a bike.</span></div>
+            <div><b>Financiamento em até 36x</b><span>Pix, dinheiro, débito e crédito. Fale no WhatsApp.</span></div>
+            <div><b>Garantia de 1 ano</b><span>Em todas as bikes elétricas.</span></div>
+            <div><b>Retirada, entrega e envio</b><span>Retire na loja ou receba em outras cidades.</span></div>
+        </div>
+
+        <section class="b-ped" id="nao-achou">
+            <div><small>Sob encomenda</small><h2>Não achou a bike que quer? A gente consegue pra você.</h2><p>Diga o modelo que você procura e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+            <form class="pedido-form">
+                <label for="p-produto">Qual bike ou scooter você quer?</label>
+                <textarea id="p-produto" name="produto" required placeholder="Ex.: uma bike elétrica de 1000 W com bateria de longa autonomia"></textarea>
+                <label for="p-nome">Seu nome (opcional)</label>
+                <input id="p-nome" name="nome" autocomplete="given-name">
+                <button type="submit">Pedir no WhatsApp</button>
+            </form>
+        </section>
     </main>
 
     <p class="oficina-fim"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Temos oficina própria especializada e peças de reposição.</p>
@@ -286,14 +326,17 @@
                     <i class="fa-brands fa-instagram"></i>
                 </a>
             </div>
+            <div class="f-info">
+                <div><h4>Steve Mobile</h4><p>Koesa, 430 · Kobrasol · São José/SC</p><p>Seg a sex, 9h às 19h · Sáb, 9h às 17h</p><p>Fora do horário, domingos e feriados: com hora marcada.</p><p>WhatsApp (48) 98402-3936</p></div>
+                <div><h4>Pagamento e garantia</h4><p>Pix, dinheiro e débito</p><p>Financiamento em até 36x</p><p>Garantia de 1 ano</p><p>Retirada na loja, entrega e envio para outras cidades</p></div>
+            </div>
             <div class="footer-bottom">
-                <p>Financiamento em até 36x · Pix, dinheiro e débito · Garantia de 1 ano</p>
-                <p>Koesa, 430 · Kobrasol · São José/SC</p>
                 <p>© 2026 Steve Mobile — Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
+<script src="pedido.js"></script>
 <script src="natal.js"></script>
 </body>
 </html>
