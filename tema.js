@@ -97,11 +97,27 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'tema-btn';
-        var lua = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>';
-        var sol = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+        var chip = '<span class="chip" aria-hidden="true">'
+          + '<svg class="tm-sun" viewBox="0 0 32 32"><defs>'
+          + '<radialGradient id="tmS" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#fffdf0"/><stop offset=".4" stop-color="#ffe45c"/><stop offset=".8" stop-color="#ffa51f"/><stop offset="1" stop-color="#f07a0a"/></radialGradient>'
+          + '<radialGradient id="tmG" r="50%"><stop offset="0" stop-color="#ffd24a" stop-opacity=".75"/><stop offset=".55" stop-color="#ff9d1c" stop-opacity=".28"/><stop offset="1" stop-color="#ff9d1c" stop-opacity="0"/></radialGradient></defs>'
+          + '<circle cx="16" cy="16" r="15.5" fill="url(#tmG)"/>'
+          + '<g class="tm-rays" stroke="#ffd35a" stroke-linecap="round" stroke-width="1.3" opacity=".9">'
+          + '<path d="M16 3.2v3M16 25.8v3M3.2 16h3M25.8 16h3M6.9 6.9l2.1 2.1M23 23l2.1 2.1M6.9 25.1L9 23M23 9l2.1-2.1"/></g>'
+          + '<circle cx="16" cy="16" r="7" fill="url(#tmS)"/>'
+          + '<circle cx="13.6" cy="13.4" r="2.6" fill="#fff" opacity=".45"/></svg>'
+          + '<svg class="tm-moon" viewBox="0 0 32 32"><defs>'
+          + '<radialGradient id="tmM" cx="36%" cy="34%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e7e8ef"/><stop offset="1" stop-color="#9a9cab"/></radialGradient>'
+          + '<radialGradient id="tmD" cx="30%" cy="35%" r="80%"><stop offset=".55" stop-color="#1a1220" stop-opacity="0"/><stop offset="1" stop-color="#1a1220" stop-opacity=".55"/></radialGradient></defs>'
+          + '<g fill="#fff"><circle class="tm-st" cx="5" cy="7" r=".9"/><circle class="tm-st b" cx="27" cy="6" r=".7"/><circle class="tm-st c" cx="27.5" cy="25" r=".8"/><circle class="tm-st" cx="6" cy="24" r=".6"/></g>'
+          + '<circle cx="16" cy="16" r="9" fill="url(#tmM)"/>'
+          + '<g fill="#8b8d9e" opacity=".42"><circle cx="19.5" cy="13" r="2.1"/><circle cx="14" cy="19.5" r="2.6"/><circle cx="20" cy="20.5" r="1.3"/><circle cx="12.5" cy="12.5" r="1.1"/><circle cx="22" cy="16.5" r=".8"/></g>'
+          + '<circle cx="16" cy="16" r="9" fill="url(#tmD)"/></svg></span>';
         function pintar() {
             var escuro = raiz.getAttribute('data-tema') === 'escuro';
-            b.innerHTML = (escuro ? sol : lua) + '<span>' + (escuro ? 'Modo claro' : 'Modo escuro') + '</span>';
+            if (!b.firstChild) b.innerHTML = chip + '<span class="tm-txt"></span>';
+            b.classList.toggle('e', escuro);
+            b.querySelector('.tm-txt').textContent = escuro ? 'Modo claro' : 'Modo escuro';
             b.setAttribute('aria-pressed', escuro ? 'true' : 'false');
             b.setAttribute('aria-label', escuro ? 'Mudar para o modo claro' : 'Mudar para o modo escuro');
         }
