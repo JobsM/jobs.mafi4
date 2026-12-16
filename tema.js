@@ -93,6 +93,25 @@
         document.addEventListener('visibilitychange', function () { if (!document.hidden) tenta(); });
         setInterval(tenta, 1500);
     }
+    function contadores() {
+        var els = document.querySelectorAll('[data-cont]');
+        if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+        function roda(el) {
+            var fim = parseFloat(el.getAttribute('data-cont')), dec = +el.getAttribute('data-dec') || 0, t0 = null;
+            function f(t) {
+                if (t0 === null) t0 = t;
+                var p = Math.min((t - t0) / 1200, 1), v = fim * (1 - Math.pow(1 - p, 3));
+                el.textContent = v.toFixed(dec).replace('.', ',');
+                if (p < 1) requestAnimationFrame(f);
+            }
+            el.textContent = (0).toFixed(dec).replace('.', ',');
+            requestAnimationFrame(f);
+        }
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); roda(e.target); } });
+        }, { threshold: 0.6 });
+        els.forEach(function (el) { io.observe(el); });
+    }
     function montar() {
         var b = document.createElement('button');
         b.type = 'button';
@@ -132,6 +151,7 @@
         videos();
         mudos();
         fotos();
+        contadores();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();

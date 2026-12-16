@@ -37,7 +37,7 @@
 .loja .foto{aspect-ratio:4/3}
 .loja p{margin:4px 0}
 @media(max-width:800px){.loja{grid-template-columns:1fr}}
-.nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 22px}.nota b{font-size:48px;letter-spacing:-.03em;line-height:1}.nota span{color:var(--muted);font-size:15px}.est{color:#e8a317;letter-spacing:2px;font-size:20px}.nota .est{color:#e8a317}
+.nota [data-cont]{font-variant-numeric:tabular-nums}.nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 22px}.nota b{font-size:48px;letter-spacing:-.03em;line-height:1}.nota span{color:var(--muted);font-size:15px}.est{color:#e8a317;letter-spacing:2px;font-size:20px}.nota .est{color:#e8a317}
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rev{text-align:left;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--soft)}.rev h3{margin:8px 0 6px;font-size:17px;letter-spacing:-.01em}.rev p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
 @media(max-width:760px){.revs{grid-template-columns:1fr}.nota b{font-size:40px}}
 </style>
@@ -98,7 +98,7 @@
 
 <section class="reviews" style="padding-top:0"><div class="wrap">
   <div class="head rv"><div><small>Avaliações no Google</small><h2>Clientes que já compraram.</h2></div></div>
-  <div class="nota rv"><b>5,0</b><span class="est" aria-label="5 estrelas">★★★★★</span><span>95 avaliações no Google</span></div>
+  <div class="nota rv"><b data-cont="5" data-dec="1">5,0</b><span class="est" aria-label="5 estrelas">★★★★★</span><span><span data-cont="95">95</span> avaliações no Google</span></div>
   <div class="revs">
     <article class="rev rv"><span class="est" aria-hidden="true">★★★★★</span><h3>Patrícia Stein Graeff</h3><p>Comprou um iPhone 17 Pro Max e destacou o atendimento antes e depois da venda.</p></article>
     <article class="rev rv"><span class="est" aria-hidden="true">★★★★★</span><h3>João Gustavo</h3><p>Recebeu o produto lacrado e original.</p></article>
