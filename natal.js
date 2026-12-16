@@ -109,7 +109,7 @@
             var nf = window.innerWidth < 700 ? 3 : 5;
             for (var j = 0; j < nf; j++) {
                 var im = document.createElement('img');
-                var sz = 22 + Math.random() * 12;
+                var sz = 18 + Math.random() * 10;
                 im.src = FUNKO; im.alt = ''; im.width = im.height = Math.round(sz);
                 im.decoding = 'async';
                 im.style.left = (6 + (j + Math.random() * 0.8) * (88 / nf)) + '%';
