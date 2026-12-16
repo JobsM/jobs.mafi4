@@ -21,6 +21,14 @@
       + '.natal-luzes:before,.natal-luzes:after{content:"";position:absolute;inset:0}'
       + '.natal-luzes:before{background:radial-gradient(circle at 10px 5px,#ffe14d 0 3px,transparent 3.5px) 0 0/80px 10px,radial-gradient(circle at 50px 5px,#39ff88 0 3px,transparent 3.5px) 0 0/80px 10px;filter:drop-shadow(0 0 3px #ffe14d) drop-shadow(0 0 8px #39ff88);animation:natal-pisca 1.6s ease-in-out infinite}'
       + '.natal-luzes:after{background:radial-gradient(circle at 30px 5px,#ffffff 0 3px,transparent 3.5px) 0 0/80px 10px,radial-gradient(circle at 70px 5px,#ff2d55 0 3px,transparent 3.5px) 0 0/80px 10px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ff2d55);animation:natal-pisca 1.6s ease-in-out -.8s infinite}'
+      + '.pisca-sm span{display:inline-block;animation:pisca-a 1.1s ease-in-out infinite}'
+      + '.pisca-sm span:nth-child(odd){color:#ffe600;text-shadow:0 0 4px #ffe600,0 0 10px #ffd000,0 0 18px rgba(255,200,0,.7)}'
+      + '.pisca-sm span:nth-child(even){color:#18a8ff;text-shadow:0 0 4px #18a8ff,0 0 10px #0a8cff,0 0 18px rgba(10,140,255,.7);animation-delay:-.55s}'
+      + '.pisca-sm span:nth-child(3n){animation-duration:1.4s}'
+      + '@keyframes pisca-a{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.32;filter:brightness(.8)}}'
+      + 'html[data-tema="claro"] .pisca-sm span:nth-child(odd){color:#f2b800;text-shadow:0 0 5px rgba(255,200,0,.8),0 1px 0 rgba(120,80,0,.4)}'
+      + 'html[data-tema="claro"] .pisca-sm span:nth-child(even){color:#0a84e6;text-shadow:0 0 5px rgba(10,132,230,.7)}'
+      + '@media(prefers-reduced-motion:reduce){.pisca-sm span{animation:none}}'
       + '@keyframes natal-pisca{0%,100%{opacity:1}50%{opacity:.25}}'
       + '.natal-treno{position:fixed;top:14vh;left:0;width:132px;height:54px;pointer-events:none;z-index:5;opacity:.9;will-change:transform;transform:translate3d(-200px,0,0);animation:natal-treno 52s linear infinite 6s}'
       + '.natal-treno:before{content:"";position:absolute;right:96%;top:28px;width:300px;height:5px;border-radius:5px;background:linear-gradient(90deg,transparent,#39ff88 25%,#ffe14d 55%,#ff2d55);box-shadow:0 0 8px 2px rgba(255,225,77,.7),0 0 22px 6px rgba(255,45,85,.55);opacity:.95;animation:natal-feixe 1.2s ease-in-out infinite alternate}'
@@ -77,6 +85,15 @@
               + '<circle cx="98" cy="14" r="7" fill="#f3d3b5"/><path d="M91 12 q7 -12 14 0 z" fill="#c8102e"/><circle cx="106" cy="8" r="2.5" fill="#fff"/><circle cx="98" cy="19" r="5" fill="#fff"/>'
               + '<rect x="88" y="18" width="20" height="12" rx="5" fill="#c8102e"/></svg>';
             document.body.appendChild(tr);
+        }
+        var tt = document.querySelector('.brand-logo-title');
+        if (tt && tt.textContent.trim() === 'Steve Mobile') {   // título com luzes de sacada
+            var txt = tt.textContent.trim();
+            tt.setAttribute('aria-label', txt); tt.textContent = ''; tt.className += ' pisca-sm';
+            for (var q = 0; q < txt.length; q++) {
+                var l = document.createElement('span'); l.setAttribute('aria-hidden', 'true');
+                l.textContent = txt[q] === ' ' ? '\u00a0' : txt[q]; tt.appendChild(l);
+            }
         }
         if (!NEVE) return;
         var neve = document.createElement('div');
