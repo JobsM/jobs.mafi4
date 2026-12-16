@@ -35,14 +35,14 @@
 <body>
 <header><div class="wrap">
   <a class="brand" href="index.html"><b>STEVE JOBS <span>IMPORTS</span></b><small>iPhone e Apple importado · São José/SC</small></a>
-  <nav><a href="index.html#apple">Apple</a><a href="catalogo.html">Catálogo</a><a href="seminovos.html" aria-current="page">Seminovos</a><a href="bikes.html">Bikes elétricas</a><a href="quem-somos.html">Quem somos</a></nav>
+  <nav><a href="index.html#apple">iPhones</a><a href="index.html#categorias">Categorias</a><a href="catalogo.html">Catálogo</a><a href="seminovos.html" aria-current="page">Seminovos</a><a href="bikes.html">Bikes elétricas</a><a href="quem-somos.html">Quem somos</a></nav>
   <a class="wa" href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div></header>
 <main>
 <div class="page-top"><div class="wrap">
   <small class="eyebrow">Steve Jobs Imports</small>
   <h1>iPhones seminovos.</h1>
-  <p>Cada aparelho com a saúde da bateria e o estado informados. Consulte no WhatsApp e veja fotos e vídeo do aparelho antes de fechar.</p>
+  <p>Os mesmos modelos que você vê como novos, em versão seminovo. Consulte no WhatsApp e veja fotos e vídeo do aparelho antes de fechar.</p>
 </div></div>
 
 <section style="padding-top:0"><div class="wrap">
@@ -58,7 +58,7 @@
 <section style="padding-top:0"><div class="wrap">
   <div class="head"><small>Como funciona</small><h2>Seminovo sem surpresa.</h2></div>
   <div class="como">
-    <div><b>Tudo informado</b><p>Modelo, memória, cor, saúde da bateria e estado de cada aparelho.</p></div>
+    <div><b>Os mesmos modelos</b><p>Os iPhones do catálogo também em versão seminovo. Cor e estado de cada aparelho pelo WhatsApp.</p></div>
     <div><b>Veja antes</b><p>Mandamos fotos e vídeo pelo WhatsApp, ou você vê na loja em Kobrasol.</p></div>
     <div><b>Pague como preferir</b><p>Pix, dinheiro, débito ou crédito em até 24x.</p></div>
   </div>
@@ -105,19 +105,18 @@
   function geracao(m) { var g = String(m).match(/\d+/); return g ? g[0] : 'Outros'; }
 
   itens.forEach(function (x) {
-    var nome = x.modelo + (x.armazenamento ? ' ' + x.armazenamento : '');
+    var nome = x.modelo;
     var foto = x.foto || FOTOS[String(x.modelo).toLowerCase().trim()];
-    var msg = 'Olá! Tenho interesse no ' + nome + (x.cor ? ' ' + x.cor : '') + ' seminovo' + (x.bateria ? ' (bateria ' + x.bateria + '%)' : '') + '. Ainda está disponível?';
+    var msg = 'Olá! Tenho interesse no ' + nome + ' seminovo. Ainda está disponível?';
     var el = document.createElement('article');
     el.className = 'card';
     el.dataset.ger = geracao(x.modelo);
     el.innerHTML =
-      '<div class="pic">' + (foto ? '<img src="' + esc(foto) + '" alt="' + esc(x.modelo) + '" loading="lazy">'
+      '<div class="pic">' + (foto ? '<img src="' + esc(foto) + '" alt="' + esc(x.modelo) + ' seminovo" loading="lazy">'
         : '<svg class="sem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg>') + '</div>' +
+      '<span class="tag">Seminovo</span>' +
       '<h3>' + esc(nome) + '</h3>' +
-      (x.cor ? '<p class="cor">' + esc(x.cor) + '</p>' : '') +
-      '<div class="specs">' + (x.bateria ? '<span>Bateria ' + esc(x.bateria) + '%</span>' : '') + (x.estado ? '<span>' + esc(x.estado) + '</span>' : '') + '</div>' +
-      (x.obs ? '<p class="obs">' + esc(x.obs) + '</p>' : '') +
+      '<p class="cor">' + (x.cor ? esc(x.cor) + ' · ' : '') + 'Cores e estado no WhatsApp</p>' +
       '<a class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/5548984023936?text=' + encodeURIComponent(msg) + '">Consultar no WhatsApp</a>';
     lista.appendChild(el);
   });

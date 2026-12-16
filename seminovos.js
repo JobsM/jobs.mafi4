@@ -15,7 +15,20 @@
    Sem preço: o cliente consulta no WhatsApp.
    ========================================================= */
 window.SEMINOVOS = [
-    // { modelo: "iPhone 15 Pro", armazenamento: "256 GB", cor: "Titânio natural", bateria: 89, estado: "Excelente", obs: "Com caixa", disponivel: true },
+    { modelo: "iPhone 18 Pro Max", foto: "img/iphone18-card.webp", disponivel: true },
+    { modelo: "iPhone 18 Pro", foto: "img/iphone18-card.webp", disponivel: true },
+    { modelo: "iPhone 17 Pro Max", foto: "img/17pro-silver.webp", disponivel: true },
+    { modelo: "iPhone 17 Pro", foto: "img/17pro-blue.webp", disponivel: true },
+    { modelo: "iPhone 17", foto: "img/17azul.webp", disponivel: true },
+    { modelo: "iPhone 16 Pro Max", foto: "img/iphone-16promax-preto.webp", disponivel: true },
+    { modelo: "iPhone 16 Pro", foto: "img/16pro.webp", disponivel: true },
+    { modelo: "iPhone 16", foto: "img/iphone16.webp", disponivel: true },
+    { modelo: "iPhone 15 Pro Max", foto: "img/15prosev.webp", disponivel: true },
+    { modelo: "iPhone 15 Pro", foto: "img/15prosev.webp", disponivel: true },
+    { modelo: "iPhone 14 Pro Max", foto: "img/14pro.webp", disponivel: true },
+    { modelo: "iPhone 13 Pro Max", foto: "img/13promax.webp", disponivel: true },
+    { modelo: "iPhone 12 Pro", foto: "img/iphone-12pro-grafite.webp", disponivel: true },
+    { modelo: "iPhone 11 Pro", foto: "img/iphone-11pro-prata.webp", disponivel: true },
 ];
 
 /* Só aparecem na prévia, abrindo seminovos.html?demo=1 (nunca no site normal). */
