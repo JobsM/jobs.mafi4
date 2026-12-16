@@ -8,6 +8,7 @@
     var ATIVO = true;
     var ATE = '2027-01-07';          // some automaticamente a partir deste dia
     var TEXTO = 'Boas festas! Presentes de Natal com 1 ano de garantia e cartão em até 24x.';
+    var CONTAGEM = true;             // contagem regressiva até 25/12 na faixa do topo
     var NEVE = true;                 // flocos leves caindo
     var FUNKO = 'img/funko-neve.webp'; // medalhão do Funko caindo junto com a neve ('' desliga só o Funko)
 
@@ -16,31 +17,54 @@
     var css = ''
       + '.natal-faixa{position:relative;background:#7a0c1b;color:#fff;text-align:center;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:12px 16px 10px;letter-spacing:.01em}'
       + '.natal-faixa a{color:#fff;text-decoration:underline;text-underline-offset:3px;margin-left:6px}'
-      + '.natal-luzes{position:absolute;left:0;right:0;bottom:-6px;height:10px;pointer-events:none;z-index:7;'
-      + 'background:radial-gradient(circle at 10px 5px,#ffd76a 0 3px,transparent 3.5px) 0 0/80px 10px,'
-      + 'radial-gradient(circle at 30px 5px,#ffffff 0 3px,transparent 3.5px) 0 0/80px 10px,'
-      + 'radial-gradient(circle at 50px 5px,#2e8b57 0 3px,transparent 3.5px) 0 0/80px 10px,'
-      + 'radial-gradient(circle at 70px 5px,#ff5a5f 0 3px,transparent 3.5px) 0 0/80px 10px;animation:natal-pisca 2.4s steps(2) infinite}'
-      + '@keyframes natal-pisca{50%{opacity:.55}}'
+      + '.natal-luzes{position:absolute;left:0;right:0;bottom:-6px;height:10px;pointer-events:none;z-index:7}'
+      + '.natal-luzes:before,.natal-luzes:after{content:"";position:absolute;inset:0}'
+      + '.natal-luzes:before{background:radial-gradient(circle at 10px 5px,#ffd76a 0 3px,transparent 3.5px) 0 0/80px 10px,radial-gradient(circle at 50px 5px,#2e8b57 0 3px,transparent 3.5px) 0 0/80px 10px;animation:natal-pisca 1.6s ease-in-out infinite}'
+      + '.natal-luzes:after{background:radial-gradient(circle at 30px 5px,#ffffff 0 3px,transparent 3.5px) 0 0/80px 10px,radial-gradient(circle at 70px 5px,#ff5a5f 0 3px,transparent 3.5px) 0 0/80px 10px;animation:natal-pisca 1.6s ease-in-out -.8s infinite}'
+      + '@keyframes natal-pisca{0%,100%{opacity:1}50%{opacity:.25}}'
+      + '.natal-treno{position:fixed;top:14vh;left:0;width:132px;height:54px;pointer-events:none;z-index:5;opacity:.9;will-change:transform;transform:translate3d(-200px,0,0);animation:natal-treno 52s linear infinite 6s}'
+      + '@keyframes natal-treno{0%{transform:translate3d(-200px,16px,0)}6%{transform:translate3d(30vw,-14px,0)}12%{transform:translate3d(60vw,10px,0)}18%,100%{transform:translate3d(calc(100vw + 200px),-6px,0)}}'
+      + '@media(hover:hover){.card-produto,.card{transition:box-shadow .35s ease,border-color .35s ease}'
+      + 'html[data-tema="escuro"] .card-produto:hover,html[data-tema="escuro"] .card:hover{box-shadow:0 0 0 1px rgba(240,195,90,.55),0 8px 30px rgba(240,195,90,.16),0 0 40px rgba(200,16,46,.18)}'
+      + '.card-produto:hover,.card:hover{box-shadow:0 0 0 1px rgba(200,16,46,.35),0 8px 26px rgba(200,16,46,.14)}}'
       + '.natal-neve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}'
       + '.natal-neve i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.18);opacity:.8;animation:natal-cai linear infinite}'
       + '@keyframes natal-cai{to{transform:translate3d(var(--x,20px),105vh,0)}}'
       + '.natal-neve img{position:absolute;top:-50px;border-radius:50%;box-shadow:0 0 0 1.5px #d4a437,0 3px 8px rgba(0,0,0,.3);opacity:.95;will-change:transform;animation:natal-cai-f linear infinite}'
       + '@keyframes natal-cai-f{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--x,20px),55vh,0) rotate(14deg)}100%{transform:translate3d(calc(var(--x,20px) * -.5),112vh,0) rotate(-12deg)}}'
-      + '@media(prefers-reduced-motion:reduce){.natal-luzes{animation:none}.natal-neve{display:none}}';
+      + '@media(prefers-reduced-motion:reduce){.natal-luzes:before,.natal-luzes:after{animation:none}.natal-neve,.natal-treno{display:none}}';
     var st = document.createElement('style');
     st.id = 'natal-css';
     st.textContent = css;
     document.head.appendChild(st);
 
     function montar() {
+        var txt = TEXTO;
+        if (CONTAGEM) {
+            var ano = new Date().getFullYear(), alvo = new Date(ano + '-12-25T00:00:00-03:00'), d = Math.ceil((alvo - new Date()) / 864e5);
+            if (d > 1) txt = 'Faltam ' + d + ' dias para o Natal! ' + TEXTO;
+            else if (d === 1) txt = 'Falta 1 dia para o Natal! ' + TEXTO;
+            else txt = 'Feliz Natal! ' + TEXTO;
+        }
         var faixa = document.createElement('div');
         faixa.className = 'natal-faixa';
         faixa.setAttribute('role', 'note');
-        faixa.innerHTML = TEXTO.replace(/[<>&]/g, '') + '<a href="catalogo.html">Ver presentes</a>' +
+        faixa.innerHTML = txt.replace(/[<>&]/g, '') + '<a href="catalogo.html">Ver presentes</a>' +
             '<span class="natal-luzes" aria-hidden="true"></span>';
         document.body.insertBefore(faixa, document.body.firstChild);
 
+        if (NEVE) {
+            var tr = document.createElement('div');
+            tr.className = 'natal-treno';
+            tr.setAttribute('aria-hidden', 'true');
+            tr.innerHTML = '<svg viewBox="0 0 132 54" width="132" height="54"><g fill="none" stroke="#8a5a2b" stroke-width="2"><path d="M4 22 L28 22 M28 22 L44 22"/></g>'
+              + '<ellipse cx="14" cy="17" rx="9" ry="5.5" fill="#8a5a2b"/><circle cx="24" cy="12" r="3.5" fill="#8a5a2b"/><path d="M26 9 l3 -5 M23 9 l-1 -5" stroke="#6b4420" stroke-width="1.5"/><circle cx="27" cy="12" r="1.2" fill="#e0262f"/>'
+              + '<path d="M18 22 l0 8 M10 22 l0 8" stroke="#6b4420" stroke-width="2"/>'
+              + '<path d="M52 20 h60 q8 0 8 8 v6 h-70 z" fill="#c8102e"/><path d="M50 40 h74 q6 0 6 -6" fill="none" stroke="#f0c35a" stroke-width="3" stroke-linecap="round"/>'
+              + '<circle cx="98" cy="14" r="7" fill="#f3d3b5"/><path d="M91 12 q7 -12 14 0 z" fill="#c8102e"/><circle cx="106" cy="8" r="2.5" fill="#fff"/><circle cx="98" cy="19" r="5" fill="#fff"/>'
+              + '<rect x="88" y="18" width="20" height="12" rx="5" fill="#c8102e"/></svg>';
+            document.body.appendChild(tr);
+        }
         if (!NEVE) return;
         var neve = document.createElement('div');
         neve.className = 'natal-neve';

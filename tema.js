@@ -20,6 +20,30 @@
         new MutationObserver(sincronizar).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
         sincronizar();
     }
+
+    // Fotos de fundo branco: no modo escuro usa a versão com o fundo na cor do site (produto idêntico, só o fundo muda).
+    // As versões ficam em img/escuro/ com o mesmo nome. Para uma foto nova, gere a versão e acrescente o nome aqui.
+    var ESCURAS = ['14pro.webp','iphone16.webp','11.webp','12.webp','12promax.webp','13.webp','13promax.webp','13prosev.webp','14sev.webp','15prosev.webp','16pro.webp','16sev.webp','17air.webp','17azul.webp','17branco.webp','17lavanda.webp','17preto.webp','17pro-blue.webp','17pro-silver.webp','17pro.webp','17salvia.webp','imac.webp','imacpro.webp','ipadairm5.webp','ipadprom2.webp','ipadprom4.webp','iphone-11pro-cinza.webp','iphone-11pro-prata.webp','iphone-12pro-azul.webp','iphone-12pro-grafite.webp','iphone-16promax-desert.webp','iphone-16promax-preto.webp','macbookairM5-midnight.webp','macbookairM5-silver.webp','macbookairM5-skyblue.webp','macbookairM5-starlight.webp','macbookprom5.webp'];
+    function fotos() {
+        var set = {}; ESCURAS.forEach(function (n) { set[n] = 1; });
+        function troca(img) {
+            var s = img.getAttribute('src') || '', m = s.match(/^(.*?)img\/(escuro\/)?([^\/?#]+)(.*)$/);
+            if (!m) return;
+            var esc = raiz.getAttribute('data-tema') === 'escuro', ja = !!m[2], cx = img.closest('.img-container, .pic');
+            if (!ja) img.setAttribute('data-claro', s);
+            if (esc && !ja && set[m[3]]) { img.setAttribute('src', m[1] + 'img/escuro/' + m[3] + m[4]); if (cx) cx.classList.add('dk'); }
+            else if (!esc && ja && img.getAttribute('data-claro')) { img.setAttribute('src', img.getAttribute('data-claro')); if (cx) cx.classList.remove('dk'); }
+            else if (!esc && cx) cx.classList.remove('dk');
+            else if (esc && !ja && cx) cx.classList.remove('dk');
+        }
+        function todas() { document.querySelectorAll('.img-container img, .pic img').forEach(troca); }
+        var obs = new MutationObserver(function (ms) {
+            ms.forEach(function (r) { if (r.type === 'attributes' && r.target.tagName === 'IMG') troca(r.target); });
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ['src'], subtree: true });
+        new MutationObserver(todas).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
+        todas();
+    }
     function montar() {
         var b = document.createElement('button');
         b.type = 'button';
@@ -41,6 +65,7 @@
         pintar();
         document.body.appendChild(b);
         videos();
+        fotos();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();

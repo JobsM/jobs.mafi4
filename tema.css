@@ -128,3 +128,6 @@ html[data-tema="escuro"] .p-aviso{background:#1b1113;border-color:#3b2427;color:
 .img-container img.nova{filter:drop-shadow(0 8px 14px rgba(0,0,0,.16))}
 html[data-tema="escuro"] .img-container img.nova{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
 html[data-tema="escuro"] .img-container img.nova.halo{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,236,200,.22))}
+
+/* fotos com o fundo trocado para a cor do site (tema.js põe a classe .dk): janela escura uniforme nos cards */
+html[data-tema="escuro"] .card-produto .img-container.dk,html[data-tema="escuro"] .card-produto .img-container.transp,html[data-tema="escuro"] .card .pic.dk{background:#0e0809;box-shadow:inset 0 0 0 1px #3b2427}
