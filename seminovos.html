@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhones seminovos | Steve Jobs Imports</title>
+<meta name="description" content="iPhones seminovos com saúde da bateria e estado informados. Consulte disponibilidade pelo WhatsApp. Barreiros, São José/SC.">
+<link rel="canonical" href="https://stevemobile.com.br/seminovos.html">
+<link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.filtros{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:24px 0 32px}
+.filtros button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.filtros button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--ink)}
+.card .cor{margin:-4px 0 0;font-size:14px;color:var(--muted)}
+.card .obs{margin:0;font-size:13px;color:var(--muted)}
+.card .pic .sem{color:#c7c7cc;width:38%}
+.vazio{border:1px dashed var(--line);border-radius:24px;padding:40px 24px;text-align:center;max-width:620px;margin:0 auto}
+.vazio h2{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+.vazio p{color:var(--muted);margin:0 0 20px}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.como div{border-top:1px solid var(--line);padding-top:16px}
+.como b{display:block;margin-bottom:4px}
+.como p{margin:0;color:var(--muted);font-size:15px}
+@media(max-width:760px){.como{grid-template-columns:1fr}}
+.demo-aviso{background:#fff7d6;color:#5a4a00;text-align:center;font-size:13px;padding:8px 16px}
+</style>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><b>STEVE JOBS <span>IMPORTS</span></b><small>iPhone e Apple importado · São José/SC</small></a>
+  <nav><a href="index.html#apple">iPhones</a><a href="index.html#categorias">Categorias</a><a href="catalogo.html">Catálogo</a><a href="seminovos.html" aria-current="page">Seminovos</a><a href="bikes.html">Bikes elétricas</a></nav>
+  <a class="wa" href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</div></header>
+<main>
+<div class="page-top"><div class="wrap">
+  <small class="eyebrow">Steve Jobs Imports</small>
+  <h1>iPhones seminovos.</h1>
+  <p>Os mesmos modelos que você vê como novos, em versão seminovo. Consulte no WhatsApp e veja fotos e vídeo do aparelho antes de fechar.</p>
+</div></div>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="filtros" id="filtros" hidden></div>
+  <div class="grid" id="lista"></div>
+  <div class="vazio" id="vazio" hidden>
+    <h2>Lista sendo atualizada.</h2>
+    <p>Os seminovos entram e saem rápido. Chama a gente no WhatsApp que mandamos tudo o que tem hoje, com fotos.</p>
+    <a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Quero%20ver%20a%20lista%20de%20iPhones%20seminovos%20dispon%C3%ADveis." target="_blank" rel="noopener noreferrer">Pedir a lista no WhatsApp</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><small>Como funciona</small><h2>Seminovo sem surpresa.</h2></div>
+  <div class="como">
+    <div><b>Os mesmos modelos</b><p>Os iPhones do catálogo também em versão seminovo. Cor e estado de cada aparelho pelo WhatsApp.</p></div>
+    <div><b>Veja antes</b><p>Mandamos fotos e vídeo pelo WhatsApp, ou você vê na loja em Barreiros.</p></div>
+    <div><b>Pague como preferir</b><p>Pix, dinheiro, débito ou crédito em até 24x.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="pedido">
+    <div><small class="eyebrow">Sob encomenda</small><h2>Não tem o modelo que você quer? A gente consegue pra você.</h2><p>Diga o modelo que você quer e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+    <form class="pedido-form">
+      <label for="p-produto">Qual produto você quer?</label>
+      <textarea id="p-produto" name="produto" required placeholder="Ex.: iPhone 15 Pro Max 256 GB, azul, bateria acima de 85%"></textarea>
+      <label for="p-nome">Seu nome (opcional)</label>
+      <input id="p-nome" name="nome" autocomplete="given-name">
+      <button class="wa blue" type="submit">Pedir no WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div class="cols"><div><h4>Steve Jobs Imports</h4><p>R. Francisco Pedro Machado, 555 · Barreiros · São José/SC</p><p>Seg a sex, 9h às 19h · Sáb, 9h às 17h</p><p>Fora do horário, domingos e feriados: com hora marcada.</p><p>WhatsApp (48) 98402-3936</p></div>
+  <div><h4>Pagamento e garantia</h4><p>Pix, dinheiro e débito</p><p>Crédito em até 24x</p><p>Bikes elétricas: financiamento em até 36x</p><p>Retirada na loja, entrega e envio para outras cidades</p></div></div>
+  <p class="copy">© 2026 Steve Jobs Imports.</p>
+</div></footer>
+<a class="float" href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+<script src="seminovos.js"></script>
+<script>
+(function () {
+  // Foto oficial (fundo branco) usada quando o aparelho não tem foto própria
+  var FOTOS = {
+    'iphone 11': 'img/11.webp', 'iphone 11 pro': 'img/iphone-11pro-cinza.webp', 'iphone 12': 'img/12.webp', 'iphone 12 pro': 'img/iphone-12pro-azul.webp', 'iphone 12 pro max': 'img/12promax.webp',
+    'iphone 13': 'img/13.webp', 'iphone 13 pro max': 'img/13promax.webp', 'iphone 13 pro': 'img/13prosev.webp',
+    'iphone 14': 'img/14sev.webp', 'iphone 14 pro': 'img/14pro.webp', 'iphone 14 pro max': 'img/14pro.webp',
+    'iphone 15': 'img/15normal.webp', 'iphone 15 pro': 'img/15prosev.webp', 'iphone 15 pro max': 'img/15prosev.webp',
+    'iphone 16': 'img/iphone16.webp', 'iphone 16e': 'img/16e.webp', 'iphone 16 pro': 'img/16pro.webp', 'iphone 16 pro max': 'img/iphone-16promax-desert.webp',
+    'iphone 17': 'img/17sev.webp', 'iphone air': 'img/17air.webp', 'iphone 17 pro': 'img/17pro.webp', 'iphone 17 pro max': 'img/17pro.webp'
+  };
+  var demo = /[?&]demo=1/.test(location.search);
+  var itens = (demo ? window.SEMINOVOS_EXEMPLO : window.SEMINOVOS || []).filter(function (x) { return x && x.modelo && x.disponivel !== false; });
+  var lista = document.getElementById('lista'), filtros = document.getElementById('filtros');
+  if (demo) { var a = document.createElement('div'); a.className = 'demo-aviso'; a.textContent = 'Prévia com aparelhos de exemplo. No site normal aparece a lista real.'; document.body.insertBefore(a, document.body.firstChild); }
+  if (!itens.length) { document.getElementById('vazio').hidden = false; return; }
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function geracao(m) { var g = String(m).match(/\d+/); return g ? g[0] : 'Outros'; }
+
+  itens.forEach(function (x) {
+    var nome = x.modelo;
+    var foto = x.foto || FOTOS[String(x.modelo).toLowerCase().trim()];
+    var msg = 'Olá! Tenho interesse no ' + nome + ' seminovo. Ainda está disponível?';
+    var el = document.createElement('article');
+    el.className = 'card';
+    el.dataset.ger = geracao(x.modelo);
+    el.innerHTML =
+      '<div class="pic">' + (foto ? '<img src="' + esc(foto) + '" alt="' + esc(x.modelo) + ' seminovo" loading="lazy">'
+        : '<svg class="sem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4"/></svg>') + '</div>' +
+      '<span class="tag">Seminovo</span>' +
+      '<h3>' + esc(nome) + '</h3>' +
+      '<p class="cor">' + (x.cor ? esc(x.cor) + ' · ' : '') + 'Cores e estado no WhatsApp</p>' +
+      '<a class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/5548984023936?text=' + encodeURIComponent(msg) + '">Consultar no WhatsApp</a>';
+    lista.appendChild(el);
+  });
+
+  var gers = Array.from(new Set(itens.map(function (x) { return geracao(x.modelo); }))).sort(function (a, b) { return b - a; });
+  if (gers.length > 1) {
+    filtros.hidden = false;
+    ['Todos'].concat(gers).forEach(function (g, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = g === 'Todos' ? 'Todos' : (g === 'Outros' ? 'Outros' : 'iPhone ' + g);
+      if (!i) b.className = 'on';
+      b.onclick = function () {
+        filtros.querySelectorAll('button').forEach(function (o) { o.className = ''; }); b.className = 'on';
+        lista.querySelectorAll('.card').forEach(function (c) { c.hidden = g !== 'Todos' && c.dataset.ger !== g; });
+      };
+      filtros.appendChild(b);
+    });
+  }
+})();
+</script>
+<script src="pedido.js"></script>
+<script src="natal.js"></script>
+</body>
+</html>

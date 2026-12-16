@@ -1,0 +1,195 @@
+/* =========================================================
+   TEMA ESCURO DE NATAL  (ativo quando <html data-tema="escuro">)
+   Vermelho e dourado como detalhe. Fotos de produto ficam
+   sempre em moldura branca. Para remover o tema: apague este
+   arquivo, tema.js e as duas linhas que os carregam no <head>.
+   ========================================================= */
+
+/* botão de alternar (aparece nos dois temas) */
+.tema-btn{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.tema-btn .chip{position:relative;display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:radial-gradient(circle at 50% 40%,#2c1c2a,#120a10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:background .6s}
+.tema-btn.e .chip{background:radial-gradient(circle at 50% 40%,#5a2c10,#1c0d07)}
+.tema-btn .chip svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:none;transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .45s ease;will-change:transform,opacity}
+.tema-btn .tm-sun{transform:translateY(-110%) rotate(-70deg);opacity:0}
+.tema-btn .tm-moon{transform:none;opacity:1}
+.tema-btn.e .tm-sun{transform:none;opacity:1}
+.tema-btn.e .tm-moon{transform:translateY(110%) rotate(60deg);opacity:0}
+.tema-btn .tm-sun .tm-rays{transform-origin:16px 16px;animation:tm-gira 24s linear infinite}
+.tema-btn .tm-st{animation:tm-tw 2.6s ease-in-out infinite}.tema-btn .tm-st.b{animation-delay:-.9s}.tema-btn .tm-st.c{animation-delay:-1.7s}
+@keyframes tm-gira{to{transform:rotate(360deg)}}
+@keyframes tm-tw{0%,100%{opacity:1}50%{opacity:.25}}
+.tema-btn:active .chip{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){.tema-btn .chip svg{transition:none}.tema-btn .tm-rays,.tema-btn .tm-st{animation:none}}
+.tema-btn:focus-visible{outline:3px solid #f0c35a;outline-offset:3px}
+html[data-tema="escuro"] .tema-btn{background:#241517;color:#f6eeee;border-color:#5a3a3d;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 1px rgba(240,195,90,.25)}
+
+html[data-tema="escuro"]{
+  color-scheme:dark;
+  --bg:#0e0809;--surface:#1b1113;--text:#f6eeee;--muted:#b8a8a8;--border:#3b2427;
+  --accent:#c8102e;--accent-hover:#e0143a;--black:#b3162b;
+  --ink:#f6eeee;--line:#3b2427;--soft:#1b1113;--blue:#f0c35a;--navy:#12080a;
+}
+html[data-tema="escuro"] body{background:#0e0809;color:var(--text);position:relative}
+/* brilho de Natal ao fundo, sem pesar */
+html[data-tema="escuro"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 45% at 12% 0%,rgba(200,16,46,.22),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(240,195,90,.10),transparent 70%),radial-gradient(40% 30% at 85% 12%,rgba(240,195,90,.07),transparent 70%)}
+
+/* ---------- cabeçalho, rodapé, botões (home + páginas novas) ---------- */
+html[data-tema="escuro"] header{background:rgba(14,8,9,.88);border-bottom-color:#3b2427}
+html[data-tema="escuro"] nav a:hover,html[data-tema="escuro"] nav a[aria-current]{color:#f0c35a}
+html[data-tema="escuro"] .wa{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .wa:hover{background:#c8102e}
+html[data-tema="escuro"] .wa.blue{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .wa.light{background:transparent;color:#f6eeee;border:1px solid #5a3a3d}
+html[data-tema="escuro"] footer{background:#070304;color:#cdbdbd}
+html[data-tema="escuro"] footer .copy{border-top-color:#2a1b1d}
+html[data-tema="escuro"] footer .social a{background:#241517}
+html[data-tema="escuro"] .float{background:#b3162b}
+
+/* ---------- home ---------- */
+html[data-tema="escuro"] .hero,html[data-tema="escuro"] .duo,html[data-tema="escuro"] .reviews{background:transparent}
+html[data-tema="escuro"] .reviews{border-top-color:#3b2427}
+html[data-tema="escuro"] .vid{border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(240,195,90,.25),0 20px 60px rgba(0,0,0,.5)}
+html[data-tema="escuro"] .strip{border-bottom-color:#3b2427;color:#cdbdbd}
+html[data-tema="escuro"] .mgrp span+span::before{background:#f0c35a}
+html[data-tema="escuro"] .trust{background:#150d0f;border-bottom-color:#3b2427}
+html[data-tema="escuro"] .air{background:#150d0f;border-color:#3b2427}
+html[data-tema="escuro"] .air img{background:#fafafc;border-radius:24px;padding:clamp(10px,2vw,24px)}
+html[data-tema="escuro"] .duo .pair img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(240,195,90,.10))}
+html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .gbtn a{border-color:#5a3a3d;color:#f6eeee}
+html[data-tema="escuro"] .hero small,html[data-tema="escuro"] .duo small,html[data-tema="escuro"] .eyebrow,html[data-tema="escuro"] .head small,html[data-tema="escuro"] .more{color:#f0c35a}
+html[data-tema="escuro"] .dark{background:#12080a}
+
+/* ---------- cards (home, seminovos, quem somos) ---------- */
+html[data-tema="escuro"] .card{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .card .pic{background:#fff}
+html[data-tema="escuro"] .card .tag{background:transparent;color:#f0c35a;border-color:#6b5226}
+html[data-tema="escuro"] .card h3{color:#f6eeee}
+html[data-tema="escuro"] .card p,html[data-tema="escuro"] .card .cor,html[data-tema="escuro"] .card .obs{color:#b8a8a8}
+html[data-tema="escuro"] .specs span{border-color:#5a3a3d;color:#f6eeee}
+html[data-tema="escuro"] .filtros button{background:#1b1113;color:#f6eeee;border-color:#3b2427}
+html[data-tema="escuro"] .filtros button.on{background:#b3162b;border-color:#b3162b;color:#fff}
+html[data-tema="escuro"] .vazio{border-color:#5a3a3d}
+html[data-tema="escuro"] .foto{background:#1b1113}
+html[data-tema="escuro"] .falta{background:#1b1113;border-color:#5a3a3d;color:#b8a8a8}
+
+/* ---------- formulário "Não achou?" ---------- */
+html[data-tema="escuro"] .pedido{background:#1b1113;box-shadow:0 0 0 1px #3b2427}
+html[data-tema="escuro"] .pedido textarea,html[data-tema="escuro"] .pedido input{background:#0e0809;border-color:#4a2f32;color:#f6eeee}
+html[data-tema="escuro"] .pedido p{color:#b8a8a8}
+html[data-tema="escuro"] .pedido .eyebrow{color:#f0c35a}
+
+/* ---------- catálogo (style.css) ---------- */
+html[data-tema="escuro"] .dropdown-content{background:#1b1113;border:1px solid #3b2427;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+html[data-tema="escuro"] .dropdown-content button,html[data-tema="escuro"] .dropdown-content a{color:#f6eeee !important;background:transparent}
+html[data-tema="escuro"] .dropdown-content button:hover,html[data-tema="escuro"] .dropdown-content a:hover{background-color:#2a191c !important}
+html[data-tema="escuro"] .btn-filtro{background:#1b1113;color:#f6eeee;border-color:#3b2427}
+html[data-tema="escuro"] .btn-filtro:hover{border-color:#f0c35a}
+html[data-tema="escuro"] .btn-filtro.ativo{background:#b3162b;border-color:#b3162b;color:#fff}
+html[data-tema="escuro"] .card-produto{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .card-produto:hover{border-color:#6b5226;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(240,195,90,.2)}
+html[data-tema="escuro"] .img-container,html[data-tema="escuro"] .card-produto .img-container,html[data-tema="escuro"] .section-alt .card-produto .img-container{background:#fff}
+html[data-tema="escuro"] .titulo-produto{color:#f6eeee}
+html[data-tema="escuro"] .btn-comprar{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .btn-comprar:hover{background:#c8102e}
+html[data-tema="escuro"] .btn-cor{border-color:rgba(255,255,255,.35)}
+html[data-tema="escuro"] .selo-popular{background:#f0c35a;color:#2a1a00}
+html[data-tema="escuro"] .selo-destaque{background:#5a3a3d}
+html[data-tema="escuro"] .oficina-line,html[data-tema="escuro"] .oficina-fim,html[data-tema="escuro"] .catalogo-sub{color:#b8a8a8}
+html[data-tema="escuro"] .card-esgotado .titulo-produto{color:#8f7f7f}
+html[data-tema="escuro"] .btn-esgotado{background:transparent !important;color:#f6eeee !important;border-color:#5a3a3d !important}
+html[data-tema="escuro"] .footer{background:#070304}
+
+/* iPhone Duo e iPhones 18 Pro Max: sem moldura, o fundo acompanha o tema (claro = branco, escuro = escuro) */
+html[data-tema="escuro"] .duo .pair img{filter:drop-shadow(0 22px 26px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(240,195,90,.10))}
+.vid video.vid-escuro{display:none}
+html[data-tema="escuro"] .vid video.vid-escuro{display:block}
+html[data-tema="escuro"] .vid-claro{display:none}
+html[data-tema="escuro"] .vid{border-radius:0;overflow:visible;box-shadow:none}
+html[data-tema="escuro"] .vid video{background:#0e0809;-webkit-mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%)}
+/* imagens com fundo transparente (Duo, 18 Pro Max): no escuro ficam sem o quadro branco */
+html[data-tema="escuro"] .card .pic.transp,html[data-tema="escuro"] .img-container.transp,html[data-tema="escuro"] .card-produto .img-container.transp{background:transparent;box-shadow:inset 0 0 0 1px #3b2427}
+
+/* ---------- bikes e páginas de produto (.b-* e .p-*) ---------- */
+html[data-tema="escuro"] .b-hero h1,html[data-tema="escuro"] .p-info h1,html[data-tema="escuro"] .p-sec h2,html[data-tema="escuro"] .p-benef h3,html[data-tema="escuro"] .b-nome,html[data-tema="escuro"] .b-link,html[data-tema="escuro"] .p-specs span:last-child{color:#f6eeee}
+html[data-tema="escuro"] .b-hero p,html[data-tema="escuro"] .b-sub,html[data-tema="escuro"] .p-lede,html[data-tema="escuro"] .p-sec p,html[data-tema="escuro"] .p-benef p,html[data-tema="escuro"] .p-specs span:first-child,html[data-tema="escuro"] .p-note,html[data-tema="escuro"] .oficina-fim,html[data-tema="escuro"] .p-breadcrumb,html[data-tema="escuro"] .p-breadcrumb a{color:#b8a8a8}
+html[data-tema="escuro"] .p-eyebrow{color:#f0c35a}
+html[data-tema="escuro"] .p-breadcrumb a:hover{color:#f0c35a}
+html[data-tema="escuro"] .b-card{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .b-card:hover{border-color:#6b5226}
+html[data-tema="escuro"] .b-img{background:#fff;margin:14px 14px 0;padding:14px;border-radius:12px}
+html[data-tema="escuro"] .b-img.dk{background:#0e0809;box-shadow:inset 0 0 0 1px #3b2427}
+html[data-tema="escuro"] .b-body{border-top-color:transparent}
+html[data-tema="escuro"] .b-link--estoque{border-bottom-color:#5a3a3d}
+html[data-tema="escuro"] .b-selo{background:#b3162b}
+html[data-tema="escuro"] .b-selo--out{background:#1b1113;color:#f6eeee;border-color:#5a3a3d}
+html[data-tema="escuro"] .b-placeholder{background:#1b1113;border-color:#5a3a3d}
+html[data-tema="escuro"] .oficina-fim{border-top-color:#3b2427}
+html[data-tema="escuro"] .p-main,html[data-tema="escuro"] .p-thumbs button{background:#fff;border-color:#3b2427}
+html[data-tema="escuro"] .p-thumbs button.is-active{border-color:#f0c35a;box-shadow:0 0 0 2px rgba(240,195,90,.4)}
+html[data-tema="escuro"] .p-specs,html[data-tema="escuro"] .p-specs li,html[data-tema="escuro"] .p-benef div{border-color:#3b2427}
+html[data-tema="escuro"] .p-cta,html[data-tema="escuro"] .p-aviso a{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .p-cta:hover{background:#c8102e}
+html[data-tema="escuro"] .p-cta--out{background:transparent;color:#f6eeee;border:1px solid #5a3a3d}
+html[data-tema="escuro"] .p-cta--out:hover{background:#241517}
+html[data-tema="escuro"] .p-aviso{background:#1b1113;border-color:#3b2427;color:#f6eeee}
+/* o vídeo dos iPhones 18 funde com o fundo da página nos dois temas (sem caixa visível) */
+.vid video{-webkit-mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%)}
+
+/* fotos transparentes dos produtos novos: sombra suave no claro, brilho de borda no escuro */
+.img-container img.nova{filter:drop-shadow(0 8px 14px rgba(0,0,0,.16))}
+html[data-tema="escuro"] .img-container img.nova{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+html[data-tema="escuro"] .img-container img.nova.halo{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,236,200,.22))}
+
+/* fotos com o fundo trocado para a cor do site (tema.js põe a classe .dk): janela escura uniforme nos cards */
+html[data-tema="escuro"] .card-produto .img-container.dk,html[data-tema="escuro"] .card-produto .img-container.transp,html[data-tema="escuro"] .card .pic.dk{background:#0e0809;box-shadow:inset 0 0 0 1px #3b2427}
+
+/* celular: botão de tema compacto (só o ícone) para não cobrir o conteúdo */
+@media(max-width:700px){.tema-btn{padding:0;width:36px;justify-content:center;left:12px;bottom:12px}.tema-btn .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+
+/* marca em vermelho de Natal (sem azul) */
+.brand b span{color:#ffc400;-webkit-text-stroke:.4px #8a6100;text-shadow:0 0 6px rgba(255,196,0,.55),0 1px 0 rgba(120,80,0,.35)}
+html[data-tema="escuro"] .brand b span{color:#ffd21f;-webkit-text-stroke:0;text-shadow:0 0 6px rgba(255,210,31,.95),0 0 14px rgba(255,190,0,.7),0 0 26px rgba(255,170,0,.45)}
+::selection{background:#b3162b;color:#fff}
+
+/* ===== Botões "Consultar no WhatsApp" nos cards: cabem inteiros no celular (texto quebra, sem estourar) ===== */
+.card .wa,.card-produto .btn-comprar,.b-card .b-btn{box-sizing:border-box;max-width:100%;min-width:0}
+@media(max-width:700px){
+  .card .wa,.card-produto .btn-comprar{display:flex;width:100%;white-space:normal!important;text-align:center;line-height:1.15;font-size:13px!important;padding:10px 12px!important;min-height:46px;overflow-wrap:anywhere;hyphens:auto}
+  .card,.card-produto{min-width:0}
+  .card h3,.titulo-produto{overflow-wrap:anywhere}
+}
+@media(max-width:380px){.card .wa,.card-produto .btn-comprar{font-size:12px!important;padding:9px 8px!important}}
+html[data-tema="escuro"] .reviews{background:transparent}
+html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .est{color:#f0c35a}
+html[data-tema="escuro"] .gbtn a{border-color:#f0c35a;color:#f0c35a}
+
+/* ===== Minimalista: botão de tema discreto, brilhinhos nas marcas, luz fina nos cards ===== */
+.tema-btn{min-height:36px;width:36px;padding:0;justify-content:center;gap:0;left:12px;bottom:12px;opacity:.88;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.tema-btn:hover,.tema-btn:focus-visible{opacity:1}
+.tema-btn .chip{width:26px;height:26px}
+.tema-btn .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[data-tema="escuro"] .tema-btn{box-shadow:0 3px 14px rgba(0,0,0,.5),0 0 0 1px rgba(240,195,90,.2)}
+
+.brand b,.brand-logo-title{position:relative}
+.brand b::before,.brand b::after{content:"";position:absolute;width:7px;height:7px;pointer-events:none;opacity:0;
+ background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:brilhinho 4.2s ease-in-out infinite}
+.brand b::before{top:-5px;right:12%}
+.brand b::after{bottom:-3px;left:30%;width:5px;height:5px;animation-delay:-2.1s}
+html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after{background:#f2b800}
+@keyframes brilhinho{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}82%{opacity:.95;transform:scale(1) rotate(45deg)}92%{opacity:0;transform:scale(.4) rotate(90deg)}}
+
+.grid>.card{position:relative}
+.grid>.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;border:1px solid rgba(240,195,90,.55);box-shadow:0 0 12px rgba(240,195,90,.22);opacity:.35;animation:luz-borda 5s ease-in-out infinite}
+.grid>.card:nth-child(2n)::after{animation-delay:-2.5s}
+html[data-tema="claro"] .grid>.card::after{border-color:rgba(214,160,20,.6);box-shadow:0 0 10px rgba(240,190,60,.3)}
+@keyframes luz-borda{0%,100%{opacity:.2}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.brand b::before,.brand b::after{animation:none;opacity:0}.grid>.card::after{animation:none;opacity:.45}}
+html[data-tema="escuro"] .b-conf div{background:#1b1113;border-color:#3a2427}
+html[data-tema="escuro"] .b-conf b,html[data-tema="escuro"] .b-ped h2,html[data-tema="escuro"] .b-ped label{color:#f6eeee}
+html[data-tema="escuro"] .b-conf span,html[data-tema="escuro"] .b-ped p{color:#b9a9ab}
+html[data-tema="escuro"] .b-ped{background:#1b1113}
+html[data-tema="escuro"] .b-ped textarea,html[data-tema="escuro"] .b-ped input{background:#0e0809;border-color:#4a2d30;color:#f6eeee}
+html[data-tema="escuro"] .f-info,html[data-tema="escuro"] .f-info h4{color:#d8cccd}

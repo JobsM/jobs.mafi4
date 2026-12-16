@@ -18,7 +18,7 @@
 }
 
 .breadcrumb a {
-    color: #0071e3;
+    color: #b3162b;
     text-decoration: none;
     transition: 0.2s;
 }
@@ -136,8 +136,8 @@
 
 .gallery-thumbs .swiper-slide-thumb-active {
     opacity: 1;
-    border: 2px solid #0071e3;
-    box-shadow: 0 4px 10px rgba(0,113,227,0.2);
+    border: 2px solid #b3162b;
+    box-shadow: 0 4px 10px rgba(179,22,43,0.2);
 }
 
 .gallery-thumbs .swiper-slide img {
@@ -323,7 +323,7 @@
 
 .badge-item i {
     font-size: 22px;
-    color: #0071e3;
+    color: #b3162b;
     background: #eaf3fb;
     width: 45px;
     height: 45px;
@@ -407,7 +407,7 @@
 .icon-circle {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #0071e3, #4b9fff);
+    background: linear-gradient(135deg, #b3162b, #e0223a);
     color: #fff;
     font-size: 24px;
     border-radius: 50%;
@@ -415,7 +415,7 @@
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px auto;
-    box-shadow: 0 5px 15px rgba(0, 113, 227, 0.3);
+    box-shadow: 0 5px 15px rgba(179, 22, 43, 0.3);
 }
 
 .beneficio-card h4 {

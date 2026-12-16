@@ -2,10 +2,11 @@
 <html lang="pt-br">
 
 <head>
+<script>if(/[?&]cat=bike/.test(location.search))location.replace("bikes.html");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | Steve Jobs Imports</title>
-    <meta name="description" content="Catálogo completo de produtos: iPhones, Macs, iPads, Apple Watch, AirPods, Bikes Elétricas, Óculos e Video Games. Filtre por categoria e consulte via WhatsApp.">
+    <meta name="description" content="Catálogo completo de produtos: iPhones, Macs, iPads, Apple Watch, AirPods, Óculos e Video Games. Filtre por categoria e consulte via WhatsApp.">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
 
@@ -13,6 +14,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="tema.js"></script>
+<link rel="stylesheet" href="tema.css">
 </head>
 
 <body>
@@ -38,20 +41,21 @@
 
         <nav class="header-bottom">
             <div class="dropdown-menu">
-                <a href="#" class="btn-categoria">Categorias &#9662;</a>
+                <a href="#" class="btn-categoria" role="button" aria-haspopup="true" aria-expanded="false">Categorias &#9662;</a>
                 <div class="dropdown-content">
                     <button onclick="filtrarProdutos('todos')">Ver Tudo</button>
-                    <button onclick="filtrarProdutos('iphone')">iPhone</button>
+                    <button onclick="filtrarProdutos('iphone')">iPhones</button>
                     <button onclick="filtrarProdutos('mac')">Mac</button>
                     <button onclick="filtrarProdutos('ipad')">iPad</button>
-                    <button onclick="filtrarProdutos('watch')">Apple Watch</button>
+                    <button onclick="filtrarProdutos('watch')">Relógios</button>
                     <button onclick="filtrarProdutos('airpods')">AirPods</button>
-                    <button onclick="filtrarProdutos('bike')">Bikes Elétricas</button>
+                    <button onclick="filtrarProdutos('samsung')">Samsung</button>
                     <button onclick="filtrarProdutos('oculos')">Óculos</button>
-                    <button onclick="filtrarProdutos('videogames')">Video Games</button>
+                    <button onclick="filtrarProdutos('videogames')">PS5 e Games</button>
                 </div>
             </div>
             <a href="index.html">Home</a>
+            <a href="seminovos.html">Seminovos</a>
             <a href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">Contato</a>
             <a href="index.html#avaliacoes">Avaliações</a>
         </nav>
@@ -63,7 +67,7 @@
              CABEÇALHO DO CATÁLOGO
              ============================ -->
         <div class="catalogo-header">
-            <p class="section-label">Steve Mobile &amp; Steve Jobs Imports</p>
+            <p class="section-label">Steve Jobs Imports</p>
             <h1 class="catalogo-titulo">Catálogo Completo</h1>
             <p class="catalogo-sub">Escolha por categoria ou busque pelo nome. Se preferir, fala com a gente — a gente acha pra você.</p>
                 <p class="oficina-line"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montagem, revisão e garantia na nossa oficina própria.</p>
@@ -71,15 +75,16 @@
             <!-- Filtros -->
             <div class="filtros-categorias" id="filtros">
                 <button class="btn-filtro ativo" onclick="filtrarProdutos('todos'); setFiltroAtivo(this)">Todos</button>
-                <button class="btn-filtro" onclick="filtrarProdutos('iphone'); setFiltroAtivo(this)">iPhone</button>
+                <button class="btn-filtro" onclick="filtrarProdutos('iphone'); setFiltroAtivo(this)">iPhones</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('mac'); setFiltroAtivo(this)">Mac</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('ipad'); setFiltroAtivo(this)">iPad</button>
-                <button class="btn-filtro" onclick="filtrarProdutos('watch'); setFiltroAtivo(this)">Apple Watch</button>
+                <button class="btn-filtro" onclick="filtrarProdutos('watch'); setFiltroAtivo(this)">Relógios</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('airpods'); setFiltroAtivo(this)">AirPods</button>
-                <button class="btn-filtro" onclick="filtrarProdutos('bike'); setFiltroAtivo(this)">Bikes</button>
+                <button class="btn-filtro" onclick="filtrarProdutos('samsung'); setFiltroAtivo(this)">Samsung</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('oculos'); setFiltroAtivo(this)">Óculos</button>
-                <button class="btn-filtro" onclick="filtrarProdutos('videogames'); setFiltroAtivo(this)">Video Games</button>
+                <button class="btn-filtro" onclick="filtrarProdutos('videogames'); setFiltroAtivo(this)">PS5 e Games</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('lancamento'); setFiltroAtivo(this)">Lançamentos</button>
+                <a class="btn-filtro" href="seminovos.html">Seminovos</a>
             </div>
         </div>
 
@@ -90,34 +95,29 @@
             <div class="grade-produtos" id="grade-catalogo">
 
                 <!-- ── iPhone 18 Pro Max (lançamento) ── -->
-                <article class="card-produto card-destaque-full reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Lançamento</span>
-                    <div class="destaque-card-body">
-                        <div class="img-container" style="height: 280px; margin-bottom: 0; background: #f0f0f0;">
-                            <img src="./img/hero-iphone18-dark-cherry.webp" alt="iPhone 18 Pro Max Dark Cherry" loading="lazy">
-                        </div>
-                        <div class="info-container" style="text-align: left;">
-                            <h3 class="titulo-produto" style="text-align: left; font-size: 26px; font-weight: 800; min-height: auto; margin-bottom: 10px;">iPhone 18 Pro Max</h3>
-                            <p style="font-size: 15px; color: #6e6e73; margin-bottom: 20px; line-height: 1.55;">
-                                Chip Apple A20 Pro em 2nm, câmera 50MP com abertura variável, Dynamic Island 35% menor e 5G via satélite.
-                            </p>
-                            <div class="selector-cores" style="margin-bottom: 24px;">
-                                <p class="cor-label">Escolha a cor</p>
-                                <div class="cores-container" style="justify-content: flex-start;">
-                                    <button class="btn-cor" style="background-color:#5c1b2a;" title="Dark Cherry" onclick="mudarCor(this,'./img/hero-iphone18-dark-cherry.webp','iPhone 18 Pro Max Dark Cherry')"></button>
-                                    <button class="btn-cor" style="background-color:#9dc3dc;" title="Light Blue"  onclick="mudarCor(this,'./img/cor-light-blue.webp','iPhone 18 Pro Max Light Blue')"></button>
-                                    <button class="btn-cor" style="background-color:#3f4144;" title="Dark Gray"   onclick="mudarCor(this,'./img/cor-dark-gray.webp','iPhone 18 Pro Max Dark Gray')"></button>
-                                    <button class="btn-cor" style="background-color:#d1d1cf;" title="Silver"      onclick="mudarCor(this,'./img/cor-silver.webp','iPhone 18 Pro Max Silver')"></button>
-                                </div>
+                    <div class="img-container transp">
+                        <img src="./img/hero-iphone18-dark-cherry.webp" alt="iPhone 18 Pro Max Dark Cherry" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 18 Pro Max Dark Cherry</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#5c1b2a;" title="Dark Cherry" onclick="mudarCor(this,'./img/hero-iphone18-dark-cherry.webp','iPhone 18 Pro Max Dark Cherry')"></button>
+                                <button class="btn-cor" style="background-color:#9dc3dc;" title="Light Blue"  onclick="mudarCor(this,'./img/cor-light-blue.webp','iPhone 18 Pro Max Light Blue')"></button>
+                                <button class="btn-cor" style="background-color:#3f4144;" title="Dark Gray"   onclick="mudarCor(this,'./img/cor-dark-gray.webp','iPhone 18 Pro Max Dark Gray')"></button>
+                                <button class="btn-cor" style="background-color:#d1d1cf;" title="Silver"      onclick="mudarCor(this,'./img/cor-silver.webp','iPhone 18 Pro Max Silver')"></button>
                             </div>
-                            <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" class="btn-comprar" style="display: inline-flex; width: auto; padding: 15px 30px;">Comprar agora &rsaquo;</a>
                         </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
 
                 <!-- ── iPhone 18 Pro ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Lançamento</span>
                     <div class="img-container">
                         <img src="./img/iphone18-card.webp" alt="iPhone 18 Pro" loading="lazy">
@@ -129,9 +129,9 @@
                 </article>
 
                 <!-- ── iPhone Duo ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
+                    <div class="img-container transp">
                         <img src="./img/duo-azul.webp" alt="iPhone Duo" loading="lazy">
                     </div>
                     <div class="info-container">
@@ -148,7 +148,7 @@
                 </article>
 
                 <!-- ── iPhone 17 Pro Max ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-popular">Mais Vendido</span>
                     <div class="img-container">
                         <img src="./img/17pro.webp" alt="iPhone 17 Pro Max" loading="lazy">
@@ -238,11 +238,18 @@
                 <!-- ── iPhone 16 Pro Max ── -->
                 <article class="card-produto reveal" data-categoria="iphone">
                     <div class="img-container">
-                        <img src="./img/16promaxsev.webp" alt="iPhone 16 Pro Max" loading="lazy">
+                        <img src="./img/iphone-16promax-desert.webp" alt="iPhone 16 Pro Max Desert" loading="lazy">
                     </div>
                     <div class="info-container">
-                        <h3 class="titulo-produto">iPhone 16 Pro Max</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 16 Pro Max!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                        <h3 class="titulo-produto">iPhone 16 Pro Max Desert</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#c9a98a;" title="Desert" onclick="mudarCor(this,'./img/iphone-16promax-desert.webp','iPhone 16 Pro Max Desert')"></button>
+                                <button class="btn-cor" style="background-color:#2a2a2c;" title="Preto" onclick="mudarCor(this,'./img/iphone-16promax-preto.webp','iPhone 16 Pro Max Preto')"></button>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 16 Pro Max Desert!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -269,6 +276,28 @@
                     </div>
                 </article>
 
+                <!-- ── iPhone 15 Pro Max (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="iphone">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/iphone-15promax.webp" alt="iPhone 15 Pro Max" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 15 Pro Max</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2015%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── iPhone 15 Plus (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="iphone">
+                    <div class="img-container transp">
+                        <img class="nova halo" src="./img/iphone-15plus.webp" alt="iPhone 15 Plus" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 15 Plus</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2015%20Plus.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
                 <!-- ── iPhone 15 Pro ── -->
                 <article class="card-produto reveal" data-categoria="iphone">
                     <div class="img-container">
@@ -288,6 +317,28 @@
                     <div class="info-container">
                         <h3 class="titulo-produto">iPhone 15</h3>
                         <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 15!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── iPhone 14 Pro Max (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="iphone">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/iphone-14promax.webp" alt="iPhone 14 Pro Max" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 14 Pro Max</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2014%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── iPhone 14 Plus (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="iphone">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/iphone-14plus.webp" alt="iPhone 14 Plus" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 14 Plus</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2014%20Plus.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -360,11 +411,18 @@
                 <!-- ── iPhone 12 Pro ── -->
                 <article class="card-produto reveal" data-categoria="iphone">
                     <div class="img-container">
-                        <img src="./img/12pro.webp" alt="iPhone 12 Pro" loading="lazy">
+                        <img src="./img/iphone-12pro-azul.webp" alt="iPhone 12 Pro Azul-pacífico" loading="lazy">
                     </div>
                     <div class="info-container">
-                        <h3 class="titulo-produto">iPhone 12 Pro</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 12 Pro!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                        <h3 class="titulo-produto">iPhone 12 Pro Azul-pacífico</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#2f5d7c;" title="Azul-pacífico" onclick="mudarCor(this,'./img/iphone-12pro-azul.webp','iPhone 12 Pro Azul-pacífico')"></button>
+                                <button class="btn-cor" style="background-color:#4b4b4f;" title="Grafite" onclick="mudarCor(this,'./img/iphone-12pro-grafite.webp','iPhone 12 Pro Grafite')"></button>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 12 Pro Azul-pacífico!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -382,11 +440,18 @@
                 <!-- ── iPhone 11 Pro ── -->
                 <article class="card-produto reveal" data-categoria="iphone">
                     <div class="img-container">
-                        <img src="./img/11prosev.webp" alt="iPhone 11 Pro" loading="lazy">
+                        <img src="./img/iphone-11pro-prata.webp" alt="iPhone 11 Pro Prata" loading="lazy">
                     </div>
                     <div class="info-container">
-                        <h3 class="titulo-produto">iPhone 11 Pro</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 11 Pro!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                        <h3 class="titulo-produto">iPhone 11 Pro Prata</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#e3e4e6;" title="Prata" onclick="mudarCor(this,'./img/iphone-11pro-prata.webp','iPhone 11 Pro Prata')"></button>
+                                <button class="btn-cor" style="background-color:#4d4d50;" title="Cinza-espacial" onclick="mudarCor(this,'./img/iphone-11pro-cinza.webp','iPhone 11 Pro Cinza-espacial')"></button>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 11 Pro Prata!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -398,6 +463,39 @@
                     <div class="info-container">
                         <h3 class="titulo-produto">iPhone 11</h3>
                         <a href="https://wa.me/5548984023936?text=Tenho interesse no iPhone 11!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── Samsung Galaxy Z Fold 8 Ultra (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="samsung">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/samsung-zfold8.webp" alt="Samsung Galaxy Z Fold 8 Ultra" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Samsung Galaxy Z Fold 8 Ultra</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Samsung%20Galaxy%20Z%20Fold%208%20Ultra.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── MacBook Neo (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="mac">
+                    <div class="img-container transp">
+                        <img class="nova halo" src="./img/macbook-neo.webp" alt="MacBook Neo" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">MacBook Neo</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20MacBook%20Neo.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── Mac Mini M6 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="mac">
+                    <div class="img-container transp">
+                        <img class="nova halo" src="./img/macmini-m6.webp" alt="Mac Mini M6" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Mac Mini M6</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Mac%20Mini%20M6.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -417,11 +515,20 @@
                 <article class="card-produto reveal" data-categoria="mac lancamento">
                     <span class="selo-popular">Mais Vendido</span>
                     <div class="img-container">
-                        <img src="./img/macbookairM5.webp" alt="MacBook Air M5" loading="lazy">
+                        <img src="./img/macbookairM5-midnight.webp" alt="MacBook Air M5 Midnight" loading="lazy">
                     </div>
                     <div class="info-container">
-                        <h3 class="titulo-produto">MacBook Air M5</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse no MacBook Air M5!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                        <h3 class="titulo-produto">MacBook Air M5 Midnight</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#2e3642;" title="Midnight" onclick="mudarCor(this,'./img/macbookairM5-midnight.webp','MacBook Air M5 Midnight')"></button>
+                                <button class="btn-cor" style="background-color:#a9c1d6;" title="Sky Blue" onclick="mudarCor(this,'./img/macbookairM5-skyblue.webp','MacBook Air M5 Sky Blue')"></button>
+                                <button class="btn-cor" style="background-color:#ece3d3;" title="Starlight" onclick="mudarCor(this,'./img/macbookairM5-starlight.webp','MacBook Air M5 Starlight')"></button>
+                                <button class="btn-cor" style="background-color:#dcdde0;" title="Silver" onclick="mudarCor(this,'./img/macbookairM5-silver.webp','MacBook Air M5 Silver')"></button>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho interesse no MacBook Air M5 Midnight!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -444,6 +551,17 @@
                     <div class="info-container">
                         <h3 class="titulo-produto">iMac 24"</h3>
                         <a href="https://wa.me/5548984023936?text=Tenho interesse no iMac!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── iPad 11 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="ipad">
+                    <div class="img-container transp">
+                        <img class="nova halo" src="./img/ipad-11.webp" alt="iPad 11" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPad 11</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPad%2011.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -481,6 +599,17 @@
                     </div>
                 </article>
 
+                <!-- ── Apple Watch Ultra 4 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="watch">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/watch-ultra4.webp" alt="Apple Watch Ultra 4" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Apple Watch Ultra 4</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Apple%20Watch%20Ultra%204.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
                 <!-- ── Apple Watch Ultra 3 ── -->
                 <article class="card-produto reveal" data-categoria="watch lancamento">
                     <div class="img-container">
@@ -500,6 +629,17 @@
                     <div class="info-container">
                         <h3 class="titulo-produto">Apple Watch Series 11</h3>
                         <a href="https://wa.me/5548984023936?text=Tenho interesse no Apple Watch Series 11!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── Apple Watch Series 10 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="watch">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/watch-series10.webp" alt="Apple Watch Series 10" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Apple Watch Series 10</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Apple%20Watch%20Series%2010.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
@@ -525,6 +665,17 @@
                     </div>
                 </article>
 
+                <!-- ── AirPods 5 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="airpods">
+                    <div class="img-container transp">
+                        <img class="nova halo" src="./img/airpods5.webp" alt="AirPods 5" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">AirPods 5</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20AirPods%205.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
                 <!-- ── AirPods Pro 3 ── -->
                 <article class="card-produto reveal" data-categoria="airpods lancamento">
                     <div class="img-container">
@@ -547,8 +698,27 @@
                     </div>
                 </article>
 
-                <!-- ── Bike X50 PRO ── -->
-                
+                <!-- ── Garmin Forerunner 165 (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="watch">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/garmin-165.webp" alt="Garmin Forerunner 165" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Garmin Forerunner 165</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Garmin%20Forerunner%20165.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
+
+                <!-- ── Garmin Smart Band CIRQA (foto em breve) ── -->
+                <article class="card-produto reveal" data-categoria="watch">
+                    <div class="img-container transp">
+                        <img class="nova" src="./img/garmin-cirqa.webp" alt="Garmin Smart Band CIRQA" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">Garmin Smart Band CIRQA</h3>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20Garmin%20Smart%20Band%20CIRQA.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
+                    </div>
+                </article>
 
                 
 
@@ -556,229 +726,9 @@
 
                 
 
-                <!-- ── Bike V9 Max ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v9max.webp" alt="Bike Elétrica V9 Max 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V9 Max</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20V9%20Max%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
                 
 
-                <!-- ── Bike V40 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Lançamento</span>
-                    <div class="img-container">
-                        <img src="./img/v40-1.webp" alt="Bike Elétrica V40 Pro 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V40 Pro</h3>
-                        <a href="v40.html" class="btn-whatsapp btn-detalhes">Ver Detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V20 (Esgotado) ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v20.webp" alt="Bike Elétrica V20" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V20</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse na V20!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
-                    </div>
-                </article>
-
-                                <!-- ── Bike D50 Cross ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/d50-cross-1.webp" alt="Bike Elétrica D50 Cross" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica D50 Cross</h3>
-                        <a href="d50-cross.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V8 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v8-pro-1.webp" alt="V8 Pro" loading="lazy" width="400" height="400">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V8 Pro</h3>
-                        <a href="v8-pro.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V8 Pro S ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v8-pro-s-1.webp" alt="V8 Pro S" loading="lazy" width="400" height="400">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V8 Pro S</h3>
-                        <a href="v8-pro-s.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter M28 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/m28-capa-produto-main.webp" alt="Scooter elétrica M28 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter M28</h3>
-                        <a href="scooter-m28.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter S20 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-s20-pro-1.webp" alt="Scooter S20 Pro" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter S20 Pro</h3>
-                        <a href="scooter-s20-pro.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N77 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n77-1.webp" alt="Scooter N77" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N77</h3>
-                        <a href="scooter-n77.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter X18 Plus ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-x18-plus-1.webp" alt="Scooter X18 Plus" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter X18 Plus</h3>
-                        <a href="scooter-x18-plus.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N7 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n7-1.webp" alt="Scooter N7" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N7</h3>
-                        <a href="scooter-n7.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Triciclo Elétrico ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/triciclo-eletrico-1.webp" alt="Triciclo Elétrico" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Triciclo Elétrico</h3>
-                        <a href="triciclo-eletrico.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V15 Sport ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v15-sport-1.webp" alt="V15 Sport" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V15 Sport</h3>
-                        <a href="v15-sport.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── X50 Pro Action ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/x50-action-1.webp" alt="X50 Pro Action" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">X50 Pro Action</h3>
-                        <a href="x50-action.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter X1 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-x1-1.webp" alt="Scooter X1" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter X1</h3>
-                        <a href="scooter-x1.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N5 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n5-1.webp" alt="Scooter N5" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N5</h3>
-                        <a href="scooter-n5.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V35 ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v35.webp" alt="Bike Elétrica V35" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V35</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20V35%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V20 Mini ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Lançamento</span>
-                    <div class="img-container">
-                        <img src="./img/v20-mini-1.webp" alt="Bike Elétrica V20 Mini" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V20 Mini</h3>
-                        <a href="v20-mini.html" class="btn-whatsapp btn-detalhes">Ver Detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike X30 ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/x30inow-show.webp" alt="Bike Elétrica X30 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica X30</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20X30%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
-                
-
-                
-
-                <!-- ── Óculos Oakley x Meta Vanguards ── -->
+<!-- ── Óculos Oakley x Meta Vanguards ── -->
                 <article class="card-produto reveal" data-categoria="oculos lancamento">
                     <span class="selo-novo">Novo</span>
                     <div class="img-container">
@@ -828,6 +778,20 @@
 
             </div><!-- /grade-produtos -->
         </section>
+
+        <section class="section-editorial" id="nao-achou" style="padding-top:0"><div>
+  <div class="pedido">
+    <div><small class="eyebrow">Sob encomenda</small><h2>Não está no site? A gente consegue pra você.</h2><p>Diga o produto que você quer e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+    <form class="pedido-form">
+      <label for="p-produto">Qual produto você quer?</label>
+      <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou um iPad Pro de 13 polegadas"></textarea>
+      <label for="p-nome">Seu nome (opcional)</label>
+      <input id="p-nome" name="nome" autocomplete="given-name">
+      <button class="btn-comprar" type="submit">Pedir no WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+
         <p class="oficina-fim"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Temos oficina própria especializada e peças de reposição.</p>
 
 
@@ -845,6 +809,7 @@
                 </a>
             </div>
             <div class="footer-bottom">
+                <p>R. Francisco Pedro Machado, 555 · Barreiros · São José/SC</p>
                 <p>© 2026 Steve Jobs Imports — Todos os direitos reservados.</p>
             </div>
         </div>
@@ -857,6 +822,24 @@
     </a>
 
     <script src="script.js"></script>
+    <script src="pedido.js"></script>
+    <script src="natal.js"></script>
+    <script>
+    (function () {
+        var menu = document.querySelector('.dropdown-menu');
+        if (!menu) return;
+        var btn = menu.querySelector('.btn-categoria');
+        function fechar() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+        btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var aberto = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        });
+        menu.querySelectorAll('.dropdown-content button').forEach(function (b) { b.addEventListener('click', fechar); });
+        document.addEventListener('click', function (e) { if (!menu.contains(e.target)) fechar(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
+    })();
+    </script>
     <script>
         // Ativa filtro via query string (?cat=iphone)
         window.addEventListener('DOMContentLoaded', () => {

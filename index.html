@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Steve Mobile | Apple importado e bikes elétricas em São José/SC</title>
-<meta name="description" content="iPhone Duo, iPhone 18 Pro Max, MacBook, Apple Watch e bikes elétricas. Garantia de 1 ano, cartão em até 24x, retirada, entrega e envio para outras cidades. Steve Mobile e Steve Jobs Imports, Kobrasol, São José/SC.">
+<title>Steve Jobs Imports | iPhone e Apple importado em São José/SC</title>
+<meta name="description" content="iPhone Duo, iPhone 18 Pro Max, MacBook, Apple Watch e AirPods importados. Garantia de 1 ano, cartão em até 24x, retirada, entrega e envio para outras cidades.">
 <link rel="canonical" href="https://stevemobile.com.br/">
 <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--soft:#f5f5f7;--blue:#1f6bff;--navy:#071a3d}
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--soft:#f5f5f7;--blue:#b3162b;--navy:#2a0a10}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -30,13 +30,13 @@ nav a:hover{color:var(--blue)}
 .wa.light{background:#fff;color:var(--ink)}
 .wa svg{width:18px;height:18px;fill:currentColor}
 .menu-btn{display:none}
-@media(max-width:800px){nav{display:none}header .wa{margin-left:auto;padding:0 14px}}
+@media(max-width:800px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:10px 16px}header .wa{margin-left:auto;padding:0 14px}nav{order:3;width:100%;margin:0;overflow-x:auto;gap:18px;padding:2px 0 10px;white-space:nowrap;font-size:14px;scrollbar-width:none}nav a{flex:none}}
 .hero{background:linear-gradient(#fff 0,#fff 45%,#eeeeee 100%);padding-bottom:0;text-align:center;padding:clamp(40px,6vw,72px) 0 clamp(24px,4vw,48px);overflow:hidden}
 .hero small{font-size:14px;font-weight:600;color:var(--blue)}
 .hero h1{font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:8px auto 12px;max-width:14ch}
 .hero p{font-size:clamp(16px,1.6vw,20px);color:var(--muted);margin:0 auto 24px;max-width:46ch}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.vid{margin:clamp(8px,2vw,24px) auto 0;max-width:1100px}.vid video{width:100%;height:auto;display:block;aspect-ratio:16/9}@media(max-width:700px){.vid video{aspect-ratio:9/16;max-height:78vh;object-fit:cover}}.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,28px);margin-top:clamp(28px,4vw,48px);padding-bottom:12px}
+.vid{margin:clamp(8px,2vw,24px) auto 0;max-width:1100px}.vid video{width:100%;height:auto;display:block;aspect-ratio:16/9}@media(max-width:700px){.vid video{aspect-ratio:4/5;max-height:none;object-fit:cover}}.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,28px);margin-top:clamp(28px,4vw,48px);padding-bottom:12px}
 .ph{width:clamp(70px,19vw,230px);aspect-ratio:1/1.35;display:grid;place-items:end center;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 22px 22px rgba(0,0,0,.22))}
 .ph img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .ph:nth-child(1){animation-delay:-1s;transform:rotate(-6deg)}
@@ -49,9 +49,24 @@ nav a:hover{color:var(--blue)}
 .duo small{font-size:14px;font-weight:600;color:var(--blue)}
 .duo h2{font-size:clamp(32px,5vw,60px);line-height:1.04;letter-spacing:-.03em;margin:8px auto 12px;max-width:16ch}
 .duo p{color:var(--muted);font-size:clamp(16px,1.6vw,19px);margin:0 auto 24px;max-width:46ch}
-.duo .pair{display:flex;justify-content:center;align-items:center;gap:clamp(8px,4vw,56px);margin-top:clamp(28px,5vw,56px)}
+.duo .pair{display:flex;justify-content:center;align-items:center;gap:clamp(8px,4vw,56px);margin-top:clamp(64px,9vw,88px)}
 .duo .pair img{width:clamp(140px,38vw,420px);height:auto;animation:fl 6s ease-in-out infinite;filter:drop-shadow(0 26px 24px rgba(0,0,0,.2))}
 .duo .pair img+img{animation-delay:-3s}
+/* Marquee: faixa que roda sozinha (CSS puro, inspirada no padrão Marquee do 21st.dev). Pausa ao passar o mouse. */
+.marquee{overflow:hidden;padding:14px 0;--dur:38s;--gap:44px}
+.mtrack{display:flex;width:max-content;animation:mq var(--dur) linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mgrp{display:flex;gap:var(--gap);padding-right:var(--gap);flex:none}
+.mgrp span{white-space:nowrap;position:relative}
+.mgrp span+span::before{content:"";position:absolute;left:calc(var(--gap) / -2 - 2px);top:50%;width:4px;height:4px;border-radius:50%;background:#bbb;transform:translateY(-50%)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.mgrp[aria-hidden]{display:none}.mgrp{flex-wrap:wrap;justify-content:center}}
+/* Hero scroll: o par de iPhones Duo se ergue e cresce conforme a rolagem (CSS puro, scroll-driven; sem suporte, fica a animação de revelar) */
+@supports (animation-timeline:view()){
+  .duo .pair.rv{opacity:1;transform:none;transition:none;transform-origin:50% 100%;animation:duo-sobe linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
+  @keyframes duo-sobe{from{transform:perspective(1100px) rotateX(24deg) scale(.78) translateY(40px);opacity:.35}to{transform:perspective(1100px) rotateX(0) scale(1) translateY(0);opacity:1}}
+  @media(prefers-reduced-motion:reduce){.duo .pair.rv{animation:none}}
+}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.duo .pair img{animation:none}}
@@ -61,13 +76,13 @@ nav a:hover{color:var(--blue)}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 60%)}
 .door.apple{background:#000}
 .door.apple img{object-fit:contain;object-position:center 30%;padding:6% 10% 30%}
-.door.mob{background:radial-gradient(120% 80% at 50% 20%,#1b4fb8,#071a3d 70%)}
+.door.mob{background:radial-gradient(120% 80% at 50% 20%,#8f1224,#2a0a10 70%)}
 .bk{position:absolute;inset:0 0 38% 0;z-index:1}
 .bk img{position:absolute;width:auto;object-fit:contain;animation:fl 5.5s ease-in-out infinite;filter:drop-shadow(0 18px 18px rgba(0,0,0,.4))}
 .b1{height:62%;left:4%;top:10%}
 .b2{height:58%;right:6%;top:6%;animation-delay:-2.2s!important}
 .b3{height:34%;left:34%;bottom:2%;animation-delay:-3.6s!important}
-.door.mob::after{background:linear-gradient(to top,rgba(7,26,61,.9),rgba(7,26,61,0) 55%)}
+.door.mob::after{background:linear-gradient(to top,rgba(42,10,16,.9),rgba(42,10,16,0) 55%)}
 .door>div{position:relative;z-index:1;max-width:460px}
 .door small{font-size:14px;font-weight:600;opacity:.8}
 .door h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.03em;margin:6px 0 10px}
@@ -97,11 +112,19 @@ section{padding:clamp(48px,7vw,80px) 0}
 .card p{margin:-6px 0 0;font-size:14px;color:var(--muted)}
 .card .tag{align-self:flex-start;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .card .wa{margin-top:auto;min-height:44px;font-size:14px;padding:0 12px}
+.air{background:#fafafc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.air .wrapair{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,64px);align-items:center}
+.air h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em;margin:6px 0 12px}
+.air p{color:var(--muted);margin:0 0 22px;max-width:44ch}
+.air .cores{display:flex;gap:10px;margin:0 0 24px}
+.air .cores i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
+.air img{width:100%;height:auto;aspect-ratio:980/654;object-fit:contain}
+@media(max-width:760px){.air .wrapair{grid-template-columns:1fr}}
 .dark{background:var(--navy);color:#fff}
-.dark .head small{color:#7fb0ff}
-.dark .card{background:#0e2652}
-.dark .card p{color:#b7c6e6}
-.dark .card .tag{background:transparent;border-color:#2c4a85;color:#cfe0ff}
+.dark .head small{color:#f0c35a}
+.dark .card{background:#3a1118}
+.dark .card p{color:#e8cfd2}
+.dark .card .tag{background:transparent;border-color:#7a2a33;color:#ffe3a8}
 .shop{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
 .shop img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%}
 .shop h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
@@ -110,6 +133,10 @@ section{padding:clamp(48px,7vw,80px) 0}
 .shop li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
 @media(max-width:760px){.shop{grid-template-columns:1fr}}
 .reviews{background:#fff;border-top:1px solid var(--line)}
+.nota [data-cont]{font-variant-numeric:tabular-nums}.nota{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 22px}.nota b{font-size:48px;letter-spacing:-.03em;line-height:1}.nota span{color:var(--muted);font-size:15px}.est{color:#e8a317;letter-spacing:2px;font-size:20px}.nota .est{color:#e8a317}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rev{text-align:left;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--soft)}.rev h3{margin:8px 0 6px;font-size:17px;letter-spacing:-.01em}.rev p{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+@media(max-width:760px){.revs{grid-template-columns:1fr}.nota b{font-size:40px}}
+
 .revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .rev{background:#fff;border:1px dashed var(--line);border-radius:22px;padding:24px;min-height:170px;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
 .rev .stars{color:#f5a623;font-size:18px;letter-spacing:2px}
@@ -117,74 +144,250 @@ section{padding:clamp(48px,7vw,80px) 0}
 .gbtn{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .gbtn a{border:1px solid var(--ink);border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px;min-height:44px}
 footer{background:#000;color:#d2d2d7;padding:56px 0 32px;font-size:14px}
-footer .cols{display:block}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:32px}
 footer h4{color:#fff;margin:0 0 10px;font-size:15px}
 footer p{margin:4px 0}
 footer .social{display:flex;gap:12px;margin-top:14px}
 footer .social a{width:44px;height:44px;border-radius:50%;background:#1d1d1f;display:grid;place-items:center}
 footer .social svg{width:20px;height:20px;fill:#fff}
 footer .copy{border-top:1px solid #333;margin-top:36px;padding-top:20px;color:#86868b}
-@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
 .float{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:6}
 .float svg{width:28px;height:28px;fill:#fff}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 .revs{grid-template-columns:1fr!important}
-.revs .rev{border:1px solid var(--line);color:var(--ink);min-height:0;text-align:center;align-items:center}
+.revs .rev{text-align:left;border:1px solid var(--line);color:var(--ink);min-height:0;text-align:center;align-items:center}
+/* Formulário "Não achou o produto?" (pedido.js) */
+.pedido{background:var(--soft);border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,4vw,48px);align-items:center}
+.pedido h2{font-size:clamp(26px,3.2vw,38px);line-height:1.08;letter-spacing:-.03em;margin:6px 0 10px}
+.pedido p{color:var(--muted);margin:0}
+.pedido form{display:grid;gap:12px}
+.pedido label{font-size:13px;font-weight:600}
+.pedido textarea,.pedido input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.pedido textarea{min-height:96px;resize:vertical}
+.pedido .wa{justify-self:start}
+@media(max-width:760px){.pedido{grid-template-columns:1fr}.pedido .wa{justify-self:stretch}}
+.eyebrow{font-size:14px;font-weight:600;color:var(--blue)}
+
+.glass-cta{display:inline-flex;position:relative;border-radius:999px;text-decoration:none;isolation:isolate}
+.glass-cta .glass-face{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 36px;border-radius:999px;overflow:hidden;color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;
+background:linear-gradient(180deg,#ff5a66 0%,#e11d2c 48%,#a50e19 100%);
+box-shadow:0 12px 30px rgba(214,20,35,.38),0 2px 6px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -4px 8px rgba(110,0,10,.38),inset 0 0 0 1px rgba(255,255,255,.2);
+backdrop-filter:blur(2px);backdrop-filter:url(#glass-warp) blur(2px);
+animation:glow 3.2s ease-in-out infinite;transition:transform .3s ease,filter .3s ease}
+.glass-cta .glass-face::before{content:"";position:absolute;left:6%;right:6%;top:3px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.glass-cta .glass-face::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sweep 4s ease-in-out infinite;pointer-events:none}
+.glass-cta svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass-cta:hover .glass-face{transform:translateY(-2px) scale(1.04);filter:brightness(1.06)}
+.glass-cta:active .glass-face{transform:scale(.97);filter:brightness(.94)}
+.glass-cta:focus-visible{outline:3px solid #1d1d1f;outline-offset:4px}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes glow{0%,100%{box-shadow:0 12px 30px rgba(214,20,35,.35),0 2px 6px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -4px 8px rgba(110,0,10,.38),inset 0 0 0 1px rgba(255,255,255,.2)}50%{box-shadow:0 14px 40px rgba(214,20,35,.6),0 2px 6px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -4px 8px rgba(110,0,10,.38),inset 0 0 0 1px rgba(255,255,255,.2)}}
+@media(max-width:520px){.glass-cta{width:100%;max-width:340px}.glass-cta .glass-face{width:100%;padding:0 20px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.glass-cta .glass-face,.glass-cta .glass-face::after{animation:none!important;transition:none}}
+html[data-tema="escuro"] .glass-cta:focus-visible{outline-color:#f0c35a}
+html[data-tema="escuro"] .glass-cta .glass-face{box-shadow:0 12px 34px rgba(225,29,44,.5),0 0 0 1px rgba(240,195,90,.25),inset 0 1px 1px rgba(255,255,255,.6),inset 0 -4px 8px rgba(110,0,10,.38),inset 0 0 0 1px rgba(255,255,255,.2)}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:18px}.cat{display:flex;flex-direction:column;gap:4px;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--soft);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}.cat b{font-size:20px;letter-spacing:-.02em}.cat span{font-size:14px;color:var(--muted)}@media(hover:hover){.cat:hover{transform:translateY(-3px);border-color:var(--blue)}}
+@media(min-width:701px){.bn-sem .bn-txt{max-width:min(38%,500px)}.bn-sem h3{font-size:clamp(28px,4.2vw,56px)}}
+.sem-lt{display:none}html[data-tema="claro"] .sem-dk{display:none}html[data-tema="claro"] .sem-lt{display:contents}
+html[data-tema="claro"] .bn-sem{background:#fff;color:#1d1d1f}
+html[data-tema="claro"] .bn-sem::after{background:none}
+html[data-tema="claro"] .bn-sem small{color:#b3162b}
+html[data-tema="claro"] .bn-sem h3{color:#1d1d1f}
+html[data-tema="claro"] .bn-sem p{color:#4a4a4f}
+html[data-tema="claro"] .bn-sem .bn-btn{background:#1d1d1f;color:#fff}
+/* ===== Banners em movimento (CSS puro, leve) ===== */
+.banners{padding:clamp(14px,2.2vw,28px) 0 0}.banners+.duo{padding-top:clamp(28px,5vw,56px)}
+.bn-view{overflow:hidden;border-radius:26px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.bn-track{display:flex;width:500%;animation:bn-slide 17.5s cubic-bezier(.65,0,.35,1) infinite}
+@media(hover:hover){.bn-view:hover .bn-track{animation-play-state:paused}}
+@keyframes bn-slide{0%,20%{transform:translate3d(0,0,0)}22.857%,45.714%{transform:translate3d(-20%,0,0)}48.571%,71.429%{transform:translate3d(-40%,0,0)}74.286%,97.143%{transform:translate3d(-60%,0,0)}100%{transform:translate3d(-80%,0,0)}}
+.bn{position:relative;flex:0 0 20%;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:16px;min-height:clamp(220px,28vw,320px);padding:clamp(22px,4vw,48px) clamp(22px,5vw,64px);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate}
+.bn::before{content:"";position:absolute;width:70%;aspect-ratio:1;right:-12%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 65%);animation:bn-glow 7s ease-in-out infinite;z-index:-1;will-change:transform}
+.bn::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:bn-sheen 6s ease-in-out infinite;z-index:-1}
+@keyframes bn-glow{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-8%,10%,0) scale(1.15)}}
+@keyframes bn-sheen{0%,60%{left:-40%}100%{left:130%}}
+.bn small{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd98a;margin-bottom:10px}
+.bn h3{font-size:clamp(26px,4.4vw,50px);line-height:1.04;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+.bn p{margin:0 0 18px;font-size:clamp(15px,1.7vw,19px);line-height:1.4;color:rgba(255,255,255,.86);max-width:30ch}
+.bn .bn-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#fff;color:#1d1d1f;font-weight:700;font-size:15px}
+.bn-art{display:grid;place-items:center;min-height:0}
+.bn-art img{width:min(100%,360px);height:auto;max-height:240px;object-fit:contain;animation:bn-float 5.5s ease-in-out infinite;filter:drop-shadow(0 20px 24px rgba(0,0,0,.35))}
+.bn-art .bn-medal{width:clamp(110px,20vw,190px);max-height:none;border-radius:50%;box-shadow:0 0 0 4px #d4a437,0 0 40px rgba(240,195,90,.5);animation:bn-float 5.5s ease-in-out infinite}
+.bn-art svg{width:clamp(96px,16vw,170px);height:auto;animation:bn-float 5.5s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+@keyframes bn-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
+.bn-natal{background:linear-gradient(135deg,#7a0c1b 0%,#b3162b 55%,#4a0610 100%)}
+.bn-duo{background:linear-gradient(135deg,#1b1113 0%,#3b2427 60%,#0e0809 100%)}
+.bn-semi{background:linear-gradient(135deg,#1b1113 0%,#3b2427 55%,#6b4a1e 100%)}
+.bn-bike{background:linear-gradient(135deg,#0a2a22 0%,#0f5a45 60%,#073024 100%)}
+.bn-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.bn-dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;animation:bn-dot 17.5s linear infinite}
+.bn-dots i:nth-child(2){animation-delay:4s}.bn-dots i:nth-child(3){animation-delay:8.5s}.bn-dots i:nth-child(4){animation-delay:13s}
+@keyframes bn-dot{0%,21%{opacity:1;transform:scale(1.35)}23%,100%{opacity:.25;transform:scale(1)}}
+/* banner com vídeo de fundo (sempre mudo): <video class="bn-video" muted loop playsinline autoplay src="..."></video> dentro de .bn */
+.bn-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.bn-video+.bn-veu,.bn:has(.bn-video)::before{opacity:.0}
+
+/* banners em vídeo (mudos): vídeo no fundo, texto por cima */
+.bn-v{display:block;padding:0;min-height:0;aspect-ratio:2/1;background:#06060a}
+.bn-v::before,.bn-v::after{display:none}
+.bn-v .bn-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.bn-v::after{display:block;content:"";position:absolute;inset:0;width:auto;left:0;transform:none;animation:none;background:linear-gradient(90deg,rgba(6,6,10,.82) 0%,rgba(6,6,10,.45) 38%,rgba(6,6,10,0) 62%);z-index:1}
+.bn-v .bn-txt{position:absolute;left:clamp(22px,5vw,64px);top:50%;transform:translateY(-50%);z-index:2;max-width:min(46%,420px)}
+@media(max-width:700px){.bn-v{aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center}.bn-v .bn-video{position:static;height:auto;aspect-ratio:16/9;order:0;object-position:60% 50%!important}.bn-v::after{display:none}.bn-v .bn-txt{position:static;transform:none;max-width:none;padding:6px 22px 20px;order:1}.bn-v h3{margin-bottom:6px}.bn-v p{margin-bottom:14px}.bn-v small{max-width:none}}
+@media(prefers-reduced-motion:reduce){.bn-v::after{animation:none}}
+@media(max-width:700px){.bn{grid-template-columns:1fr;gap:6px;text-align:left;padding:24px 22px 18px}.bn-art{order:-1;justify-self:end;position:absolute;right:14px;top:14px;opacity:.9}.bn-art img{max-height:92px;width:auto}.bn-art .bn-medal{width:84px}.bn-art svg{width:78px}.bn h3{max-width:11ch;margin-top:0}.bn p{max-width:none}.bn small{max-width:60%}}
+@media(prefers-reduced-motion:reduce){.bn-track{animation:none;width:400%;overflow-x:auto;scroll-snap-type:x mandatory}.bn:nth-child(5){display:none}.bn{flex:0 0 25%;scroll-snap-align:start}.bn::before,.bn::after,.bn-art img,.bn-art svg,.bn-dots i{animation:none}.bn-view{overflow-x:auto}}
+.bn-view.js .bn-track{animation:none;transition:transform .4s cubic-bezier(.65,0,.35,1);will-change:transform}
+.bn-view.js~.bn-dots i,.banners .bn-dots i.on{animation:none}
+.banners .bn-dots i{transition:opacity .3s,transform .3s}
+.banners .bn-dots i.on{opacity:1;transform:scale(1.35)}
+
+/* ===== Banners em TELA CHEIA no topo ===== */
+.banners{--bnh:clamp(480px,calc(100vh - 64px),940px);--bnh:clamp(480px,calc(100svh - 64px),940px);padding:0;position:relative;background:#0e0809}
+.banners+.duo{padding-top:clamp(40px,6vw,80px)}
+.bn-view{border-radius:0;box-shadow:none;height:var(--bnh)}
+.bn-track{height:100%}
+.bn{min-height:0;height:100%;padding:clamp(28px,6vw,96px) clamp(24px,7vw,120px);grid-template-columns:1.1fr .9fr}
+.bn h3{font-size:clamp(34px,6.4vw,84px);max-width:14ch}
+.bn p{font-size:clamp(16px,2vw,24px);max-width:34ch}
+.bn .bn-btn{min-height:50px;padding:0 30px;font-size:16px}
+.bn-art img{max-height:min(46vh,420px);width:min(100%,520px)}
+.bn-art .bn-medal{width:clamp(130px,24vw,300px)}
+.bn-art svg{width:clamp(110px,22vw,280px)}
+.bn-v{aspect-ratio:auto;height:100%}
+.bn-v .bn-txt{left:clamp(24px,7vw,120px);max-width:min(48%,560px)}
+.bn-v::after{background:linear-gradient(90deg,rgba(6,6,10,.85) 0%,rgba(6,6,10,.45) 40%,rgba(6,6,10,0) 68%)}
+.bn-dots{position:absolute;left:0;right:0;bottom:22px;margin:0;color:#fff;z-index:3;pointer-events:none}
+@media(max-width:700px){
+.banners{--bnh:clamp(400px,calc(100svh - 150px),780px)}
+.bn{padding:28px 22px 80px;align-content:end}
+.bn-art{top:22px;right:18px}
+.bn h3{font-size:clamp(34px,10.5vw,52px);max-width:11ch}
+.bn-v{display:block}
+.bn-v .bn-video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.bn-v::after{display:block;background:linear-gradient(0deg,rgba(6,6,10,.92) 0%,rgba(6,6,10,.6) 38%,rgba(6,6,10,0) 70%)}
+.bn-v .bn-txt{position:absolute;left:22px;right:84px;bottom:max(80px,calc(env(safe-area-inset-bottom) + 64px));top:auto;transform:none;max-width:none;padding:0}
+.bn-v h3{font-size:clamp(30px,9.2vw,46px)}.bn-v p{font-size:15px;margin-bottom:12px}.bn-v .bn-btn{min-height:46px;padding:0 24px}
+.bn-v .bn-video{object-position:62% 50%!important}
+.bn-img .bn-video{object-position:90% 50%!important}
+.bn-sem .bn-video{object-position:50% 100%!important}
+.bn-ip .bn-video{object-position:80% 50%!important}
+.bn-img::after{background:linear-gradient(180deg,rgba(6,6,10,.9) 0%,rgba(6,6,10,.55) 38%,rgba(6,6,10,0) 62%)}
+.bn-img .bn-txt{top:24px;bottom:auto;right:22px}
+.bn-img .bn-txt h3{font-size:clamp(28px,8.5vw,44px)}
+}
+.bn-img .bn-video{object-position:72% 50%}
+/* ===== Mobile: produto INTEIRO e centralizado (mídia em cima, texto embaixo) ===== */
+@media(max-width:700px){
+.banners{--bnh:clamp(430px,calc(100svh - 150px),780px)}
+.bn-v{background:#0e0809}
+.bn-v .bn-video{position:absolute;top:0;left:0;width:100%;height:max(200px,calc(var(--bnh) - 235px));aspect-ratio:auto;object-fit:cover;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.bn-v::after,.bn-img::after{display:none}
+.bn-ip .bn-video{object-position:100% 50%!important}
+.bn-bk .bn-video{object-position:92% 50%!important}
+.bn-img .bn-video,.bn-sem .bn-video{object-position:100% 50%!important}
+.bn-img .bn-txt{top:auto;bottom:max(80px,calc(env(safe-area-inset-bottom) + 64px));right:84px}
+.bn-sem .bn-txt h3,.bn-img .bn-txt h3{font-size:clamp(24px,7.4vw,34px);max-width:none}
+}
+
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<script src="tema.js"></script>
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><b>STEVE <span>MOBILE</span></b><small>e Steve Jobs Imports · São José/SC</small></a>
-  <nav><a href="#apple">Apple</a><a href="#bikes">Bikes elétricas</a><a href="catalogo.html">Catálogo</a><a href="#avaliacoes">Avaliações</a></nav>
+  <a class="brand" href="index.html"><b>STEVE JOBS <span>IMPORTS</span></b><small>iPhone e Apple importado · São José/SC</small></a>
+  <nav><a href="#apple">iPhones</a><a href="#categorias">Categorias</a><a href="catalogo.html">Catálogo</a><a href="seminovos.html">Seminovos</a><a href="bikes.html">Bikes elétricas</a><a href="#avaliacoes">Avaliações</a></nav>
   <a class="wa" href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 </div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="glass-warp" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="1" seed="1" result="t"/><feGaussianBlur in="t" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="14" xChannelSelector="R" yChannelSelector="B"/></filter></defs></svg>
 <main>
+<section class="banners" aria-label="Destaques">
+  <div class="bn-view"><div class="bn-track">
+    <a class="bn bn-v bn-ip" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer"><video class="bn-video" style="object-position:72% 50%" muted loop playsinline autoplay preload="auto" poster="img/banner-iphone.jpg" aria-hidden="true" tabindex="-1"><source src="img/banner-iphone.mp4" type="video/mp4"></video><div class="bn-txt"><small>Steve Jobs Imports</small><h3>iPhone 18 Pro Max.</h3><p>Apple importado com 1 ano de garantia.</p><span class="bn-btn">Consultar no WhatsApp</span></div></a>
+    <a class="bn bn-v bn-bk" href="bikes.html"><video class="bn-video" style="object-position:70% 50%" muted loop playsinline autoplay preload="auto" poster="img/banner-bike.jpg" aria-hidden="true" tabindex="-1"><source src="img/banner-bike.mp4" type="video/mp4"></video><div class="bn-txt"><small>Steve Mobile</small><h3>Bikes elétricas.</h3><p>Financiamento em até 36x e oficina própria.</p><span class="bn-btn">Ver bikes elétricas</span></div></a>
+    <a class="bn bn-v bn-img" href="catalogo.html"><picture><source media="(max-width:700px)" srcset="img/banner-natal-m.webp"><img class="bn-video" src="img/banner-natal.webp" alt="" width="2000" height="1116" loading="lazy"></picture><div class="bn-txt"><small>Natal na Steve</small><h3>Presentes que fazem o Natal brilhar.</h3><p>iPhone, Mac, Apple Watch e AirPods com 1 ano de garantia.</p><span class="bn-btn">Ver catálogo Apple</span></div></a>
+    <a class="bn bn-v bn-img bn-sem" href="seminovos.html"><picture class="sem-dk"><source media="(max-width:700px)" srcset="img/banner-seminovos-m.webp"><img class="bn-video" src="img/banner-seminovos.webp" alt="" width="2000" height="1116" loading="lazy"></picture><picture class="sem-lt"><source media="(max-width:700px)" srcset="img/banner-seminovos-claro-m.webp"><img class="bn-video" src="img/banner-seminovos-claro.webp" alt="" width="2000" height="1116" loading="lazy"></picture><div class="bn-txt"><small>Seminovos</small><h3>Seus iPhones favoritos também seminovos.</h3><p>Veja os modelos e peça fotos e vídeo do aparelho.</p><span class="bn-btn">Ver seminovos</span></div></a>
+    <a class="bn bn-v" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" tabindex="-1" aria-hidden="true"><img class="bn-video" style="object-position:66% 50%" src="img/banner-iphone.jpg" alt="" loading="lazy"><div class="bn-txt"><small>Steve Jobs Imports</small><h3>iPhone 18 Pro Max.</h3><p>Apple importado com 1 ano de garantia.</p><span class="bn-btn">Consultar no WhatsApp</span></div></a>
+  </div></div>
+  <div class="bn-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
 <section class="duo"><div class="wrap">
   <small class="rv">Novo</small>
   <h1 class="rv" style="--d:.1s;font-size:clamp(32px,5vw,60px);line-height:1.04;letter-spacing:-.03em;margin:8px auto 12px;max-width:16ch">iPhone Duo.</h1>
   <p class="rv" style="--d:.2s">O primeiro iPhone dobrável. Duas telas, titânio e chip A20 Pro. Disponível em azul-noite e branco-estrela.</p>
-  <a class="wa blue rv" style="--d:.3s" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%20Duo.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a>
-  <div class="pair rv" style="--d:.4s"><img src="img/duo-azul.webp" alt="iPhone Duo azul-noite, traseira com câmera dupla e tela externa" width="453" height="332"><img src="img/duo-branco.webp" alt="iPhone Duo branco-estrela, traseira com câmera dupla e tela externa" width="452" height="328"></div>
+  <a class="glass-cta rv" style="--d:.3s" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%20Duo.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer"><span class="glass-face">Consultar no WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <div class="pair rv" style="--d:.4s"><img src="img/duo-azul.webp" alt="iPhone Duo azul-noite, traseira com câmera dupla e tela externa" width="790" height="592"><img src="img/duo-branco.webp" alt="iPhone Duo branco-estrela, traseira com câmera dupla e tela externa" width="747" height="541"></div>
 </div></section>
 <section class="hero"><div class="wrap">
-  <small>Steve Jobs Imports · Steve Mobile</small>
+  <small>Steve Jobs Imports</small>
   <h2 style="font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:8px auto 12px;max-width:14ch">iPhone 18 Pro Max. Quatro cores.</h2>
-  <p>Apple importado e bikes elétricas em Kobrasol, com retirada, entrega e envio para outras cidades.</p>
+  <p>Apple importado em Barreiros, São José, com retirada, entrega e envio para outras cidades.</p>
   <div class="cta"><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a><a class="wa light" style="border:1px solid var(--line)" href="#apple">Ver aparelhos Apple</a></div>
   <div class="vid">
-    <video autoplay muted loop playsinline preload="metadata" poster="img/poster-h.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
-      <source src="img/iphones_vertical.mp4" type="video/mp4" media="(max-width:700px)">
+    <video class="vid-claro" data-v="img/iphones_vertical.mp4" data-pv="img/poster-v.jpg" muted loop playsinline preload="metadata" poster="img/poster-h.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
       <source src="img/iphones_horizontal.mp4" type="video/mp4">
+    </video>
+    <video class="vid-escuro" data-v="img/iphones_vertical_dark.mp4" data-pv="img/poster-v-dark.jpg" muted loop playsinline preload="none" poster="img/poster-h-dark.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
+      <source src="img/iphones_horizontal_dark.mp4" type="video/mp4">
     </video>
   </div>
 </div></section>
-<div class="strip"><div class="wrap">1 ano de garantia <i>·</i> Cartão em até 24x, bikes em até 36x <i>·</i> Retirada, entrega e envio para todo o Brasil</div></div>
+<div class="strip marquee" aria-label="Garantia, pagamento e entrega"><div class="mtrack"><div class="mgrp"><span>1 ano de garantia</span><span>Cartão em até 24x</span><span>Retirada, entrega e envio para todo o Brasil</span><span>Pix, dinheiro e débito</span><span>Atendimento direto pelo WhatsApp</span><span>Barreiros, São José/SC</span></div><div class="mgrp" aria-hidden="true"><span>1 ano de garantia</span><span>Cartão em até 24x</span><span>Retirada, entrega e envio para todo o Brasil</span><span>Pix, dinheiro e débito</span><span>Atendimento direto pelo WhatsApp</span><span>Barreiros, São José/SC</span></div></div></div>
 <section id="apple"><div class="wrap">
-  <div class="head rv"><div><small>Steve Jobs Imports</small><h2>Os Apple mais procurados.</h2></div><a class="more" href="catalogo.html?cat=iphone">Ver catálogo Apple ›</a></div>
-  <div class="grid"><article class="card rv"><div class="pic"><img src="img/iphone18-card.webp" alt="iPhone 18 Pro Max" loading="lazy"></div><span class="tag">Lançamento</span><h3>iPhone 18 Pro Max</h3><p>A20 Pro, câmera 50MP</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/iphone18-card.webp" alt="iPhone 18 Pro" loading="lazy"></div><span class="tag">Lançamento</span><h3>iPhone 18 Pro</h3><p>A20 Pro, câmera 50MP</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/17pro.webp" alt="iPhone 17 Pro Max" loading="lazy"></div><span class="tag">Mais vendido</span><h3>iPhone 17 Pro Max</h3><p>Laranja, azul e prata</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2017%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/17pro.webp" alt="iPhone 17 Pro" loading="lazy"></div><h3>iPhone 17 Pro</h3><p>Titânio, câmera tripla</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2017%20Pro.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/macbookairM5.webp" alt="MacBook Air M5" loading="lazy"></div><h3>MacBook Air M5</h3><p>Leve e silencioso</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20MacBook%20Air%20M5.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/applewatchultra3.webp" alt="Apple Watch Ultra 3" loading="lazy"></div><h3>Apple Watch Ultra 3</h3><p>Titânio, para esporte</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Apple%20Watch%20Ultra%203.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/airpodspro3.webp" alt="AirPods Pro 3" loading="lazy"></div><h3>AirPods Pro 3</h3><p>Cancelamento de ruído</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20AirPods%20Pro%203.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/duo-azul.webp" alt="iPhone Duo" loading="lazy"></div><span class="tag">Novo</span><h3>iPhone Duo</h3><p>O primeiro iPhone dobrável</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%20Duo.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article></div>
+  <div class="head rv"><div><small>Steve Jobs Imports</small><h2>Os iPhones mais procurados.</h2></div><a class="more" href="catalogo.html?cat=iphone">Ver todos os iPhones ›</a></div>
+  <div class="grid"><article class="card rv"><div class="pic"><img src="img/iphone18-card.webp" alt="iPhone 18 Pro Max" loading="lazy"></div><span class="tag">Lançamento</span><h3>iPhone 18 Pro Max</h3><p>A20 Pro, câmera 50MP</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/iphone18-card.webp" alt="iPhone 18 Pro" loading="lazy"></div><span class="tag">Lançamento</span><h3>iPhone 18 Pro</h3><p>A20 Pro, câmera 50MP</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/17pro.webp" alt="iPhone 17 Pro Max" loading="lazy"></div><span class="tag">Mais vendido</span><h3>iPhone 17 Pro Max</h3><p>Laranja, azul e prata</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2017%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/17pro.webp" alt="iPhone 17 Pro" loading="lazy"></div><h3>iPhone 17 Pro</h3><p>Titânio, câmera tripla</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2017%20Pro.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic transp"><img src="img/duo-azul.webp" alt="iPhone Duo" loading="lazy"></div><span class="tag">Novo</span><h3>iPhone Duo</h3><p>O primeiro iPhone dobrável</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%20Duo.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article></div><article class="card rv"><div class="pic"><img src="img/iphone-16promax-desert.webp" alt="iPhone 16 Pro Max" loading="lazy"></div><h3>iPhone 16 Pro Max</h3><p>Desert e preto</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2016%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/iphone16.webp" alt="iPhone 16" loading="lazy"></div><h3>iPhone 16</h3><p>Câmera de 48MP</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2016.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic transp"><img src="img/iphone-15promax.webp" alt="iPhone 15 Pro Max" loading="lazy"></div><h3>iPhone 15 Pro Max</h3><p>Titânio, zoom 5x</p><a class="wa" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2015%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article>
 </div></section>
-<section id="bikes"><div class="wrap">
-  <div class="head rv"><div><small>Steve Mobile</small><h2>Bikes elétricas para o dia a dia.</h2></div><a class="more" href="catalogo.html?cat=bike">Ver todas as bikes ›</a></div>
-  <div class="grid"><article class="card rv"><div class="pic"><img src="img/v40-1.webp" alt="V40 Pro" loading="lazy"></div><span class="tag">Lançamento</span><h3>V40 Pro</h3><p>1000W · ficha completa na página</p><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20V40%20Pro.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/v20mini.webp" alt="V20 Mini" loading="lazy"></div><span class="tag">Lançamento</span><h3>V20 Mini</h3><p>Compacta, para a cidade</p><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20V20%20Mini.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/v9max.webp" alt="V9 Max" loading="lazy"></div><h3>V9 Max</h3><p>Conforto para o dia a dia</p><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20V9%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article><article class="card rv"><div class="pic"><img src="img/v35.webp" alt="V35" loading="lazy"></div><h3>V35</h3><p>Potência e banco longo</p><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20V35.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></article></div>
+<section id="categorias"><div class="wrap"><div class="head rv"><div><small>Steve Jobs Imports</small><h2>Escolha por categoria.</h2></div><a class="more" href="catalogo.html">Ver catálogo completo ›</a></div><div class="cats"><a class="cat rv" href="catalogo.html?cat=watch"><b>Relógios</b><span>Apple Watch e Garmin</span></a><a class="cat rv" href="catalogo.html?cat=mac"><b>Mac</b><span>MacBook, iMac e Mac mini</span></a><a class="cat rv" href="catalogo.html?cat=ipad"><b>iPad</b><span>iPad e iPad Pro</span></a><a class="cat rv" href="catalogo.html?cat=airpods"><b>AirPods</b><span>Fones Apple</span></a><a class="cat rv" href="catalogo.html?cat=videogames"><b>Video games</b><span>PS5 e consoles</span></a><a class="cat rv" href="catalogo.html?cat=oculos"><b>Óculos</b><span>Meta Quest e Oakley Meta</span></a><a class="cat rv" href="catalogo.html?cat=samsung"><b>Samsung</b><span>Galaxy Z Fold</span></a></div></div></section>
+
+<section class="air"><div class="wrap wrapair">
+  <div class="rv"><small class="eyebrow" style="font-size:14px;font-weight:600;color:var(--blue)">Steve Jobs Imports</small><h2>MacBook Air M5 em quatro cores.</h2><p>Midnight, Sky Blue, Starlight e Silver. Consulte a disponibilidade da cor e do tamanho no WhatsApp.</p>
+  <div class="cores" aria-label="Cores"><i style="background:#2e3642" title="Midnight"></i><i style="background:#a9c1d6" title="Sky Blue"></i><i style="background:#ece3d3" title="Starlight"></i><i style="background:#dcdde0" title="Silver"></i></div>
+  <a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20MacBook%20Air%20M5.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a></div>
+  <img class="rv" style="--d:.15s" src="img/macbookairM5-lateral.webp" alt="MacBook Air M5 Starlight e Sky Blue vistos de lado, abertos" width="980" height="654" loading="lazy">
+</div></section>
+<section id="nao-achou" style="padding-top:0"><div class="wrap">
+  <div class="pedido">
+    <div><small class="eyebrow">Sob encomenda</small><h2>Não está no site? A gente consegue pra você.</h2><p>Diga o produto que você quer e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+    <form class="pedido-form">
+      <label for="p-produto">Qual produto você quer?</label>
+      <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou um iPad Pro de 13 polegadas"></textarea>
+      <label for="p-nome">Seu nome (opcional)</label>
+      <input id="p-nome" name="nome" autocomplete="given-name">
+      <button class="wa blue" type="submit">Pedir no WhatsApp</button>
+    </form>
+  </div>
 </div></section>
 <section id="avaliacoes" class="reviews"><div class="wrap">
-  <div class="head rv"><div><small>Clientes</small><h2>Veja o que dizem as avaliações.</h2></div></div>
-  <p class="rv" style="color:var(--muted);margin:0 0 8px">As avaliações são do Google, escritas por quem já comprou.</p>
-  <div class="gbtn rv"><a href="https://www.google.com/maps/place/Steve+Jobs+Imports/@-27.5588162,-48.7068955,13z/data=!4m10!1m2!2m1!1ssteve+mobile!3m6!1s0x9527495caa614f4b:0x8fbda6ccd891978e!8m2!3d-27.5794871!4d-48.612212!15sCgxzdGV2ZSBtb2JpbGVaDiIMc3RldmUgbW9iaWxlkgEQY2VsbF9waG9uZV9zdG9yZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQycGFhVkpFYURGUlZGSndVMGRrTUU1Rk5VZE9SV2N6V214YWFGUXhSUkFC4AEA-gEECAAQOg!16s%2Fg%2F11x_sph31v?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Avaliações Steve Jobs Imports</a><a href="https://www.google.com/maps/place/Steve+Mobile+-+Bicicletas+Elétricas/@-27.5588162,-48.7068955,13z/data=!4m10!1m2!2m1!1ssteve+mobile!3m6!1s0x9527495bab47a5c9:0x96a95c15487fe104!8m2!3d-27.5588162!4d-48.6306778!15sCgxzdGV2ZSBtb2JpbGVaDiIMc3RldmUgbW9iaWxlkgEWZWxlY3RyaWNfYmljeWNsZV9zdG9yZeABAA!16s%2Fg%2F11n56rzw5t?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Avaliações Steve Mobile</a></div>
+  <div class="head rv"><div><small>Avaliações no Google</small><h2>Clientes que já compraram.</h2></div></div>
+  <div class="nota rv"><b data-cont="5" data-dec="1">5,0</b><span class="est" aria-label="5 estrelas">★★★★★</span><span><span data-cont="95">95</span> avaliações no Google</span></div>
+  <div class="revs">
+    <article class="rev rv"><span class="est" aria-hidden="true">★★★★★</span><h3>Patrícia Stein Graeff</h3><p>Comprou um iPhone 17 Pro Max e destacou o atendimento antes e depois da venda.</p></article>
+    <article class="rev rv"><span class="est" aria-hidden="true">★★★★★</span><h3>João Gustavo</h3><p>Recebeu o produto lacrado e original.</p></article>
+    <article class="rev rv"><span class="est" aria-hidden="true">★★★★★</span><h3>Grupo Voar no Digital</h3><p>Recebeu o MacBook em cerca de 1 hora.</p></article>
+  </div>
+  <div class="gbtn rv"><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Steve+Jobs+Imports+iPhones+S%C3%A3o+Jos%C3%A9+SC" target="_blank" rel="noopener noreferrer">Ver todas as avaliações no Google Maps</a></div>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="cols"><div><h4>Steve Mobile · Steve Jobs Imports</h4><p>Koesa, 430 · Kobrasol · São José/SC</p><p>Seg a sex, 9h às 19h · Sáb, 9h às 17h</p><p>Fora do horário, domingos e feriados: com hora marcada.</p><p>WhatsApp (48) 98402-3936</p>
+  <div class="cols"><div><h4>Steve Jobs Imports</h4><p>R. Francisco Pedro Machado, 555 · Barreiros · São José/SC</p><p>Seg a sex, 9h às 19h · Sáb, 9h às 17h</p><p>Fora do horário, domingos e feriados: com hora marcada.</p><p>WhatsApp (48) 98402-3936</p>
+  </div>
+  <div><h4>Pagamento e garantia</h4><p>Pix, dinheiro e débito</p><p>Crédito em até 24x</p><p>Bikes elétricas: financiamento em até 36x</p><p>Garantia de 1 ano</p><p>Retirada na loja, entrega e envio para outras cidades</p>
   <div class="social"><a href="https://www.instagram.com/stevemobile_" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.6.1 3.9 1.4 4 4 .1 1.1.1 1.4.1 4.1s0 3-.1 4c-.1 2.6-1.4 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.6-.1-3.9-1.4-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4.1c.1-2.6 1.4-3.9 4-4 1-.1 1.3-.1 4-.1zM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.3 2.3 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.1 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.6-2.1 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.1-5.6-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg></a>
   <a href="https://www.tiktok.com/@stevemobile_" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.5a7.6 7.6 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg></a></div></div></div>
-  <p class="copy">© 2026 Steve Mobile e Steve Jobs Imports.</p>
+  <p class="copy">© 2026 Steve Jobs Imports.</p>
 </div></footer>
 <a class="float" href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
 <script>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }</script>
+<script src="pedido.js"></script>
+<script src="banners.js"></script>
+<script src="natal.js"></script>
 </body>
 </html>
