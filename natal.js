@@ -23,12 +23,14 @@
       + '.natal-luzes:after{background:radial-gradient(circle at 30px 5px,#ffffff 0 3px,transparent 3.5px) 0 0/80px 10px,radial-gradient(circle at 70px 5px,#ff2d55 0 3px,transparent 3.5px) 0 0/80px 10px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #ff2d55);animation:natal-pisca 1.6s ease-in-out -.8s infinite}'
       + '@keyframes natal-pisca{0%,100%{opacity:1}50%{opacity:.25}}'
       + '.natal-treno{position:fixed;top:14vh;left:0;width:132px;height:54px;pointer-events:none;z-index:5;opacity:.9;will-change:transform;transform:translate3d(-200px,0,0);animation:natal-treno 52s linear infinite 6s}'
+      + '@media(max-width:700px){.natal-treno{width:92px;height:38px;top:11vh}.natal-treno svg{width:92px;height:38px}}'
       + '@keyframes natal-treno{0%{transform:translate3d(-200px,16px,0)}6%{transform:translate3d(30vw,-14px,0)}12%{transform:translate3d(60vw,10px,0)}18%,100%{transform:translate3d(calc(100vw + 200px),-6px,0)}}'
       + '@media(hover:hover){.card-produto,.card{transition:box-shadow .35s ease,border-color .35s ease}'
       + 'html[data-tema="escuro"] .card-produto:hover,html[data-tema="escuro"] .card:hover{box-shadow:0 0 0 1px rgba(240,195,90,.55),0 8px 30px rgba(240,195,90,.16),0 0 40px rgba(200,16,46,.18)}'
       + '.card-produto:hover,.card:hover{box-shadow:0 0 0 1px rgba(200,16,46,.35),0 8px 26px rgba(200,16,46,.14)}}'
       + '.natal-neve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}'
       + '.natal-neve i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(190,225,255,.75);opacity:.8;animation:natal-cai linear infinite}'
+      + 'html[data-tema="claro"] .natal-neve i{background:#bcd7ff;box-shadow:0 0 4px rgba(120,170,255,.6)}'
       + '@keyframes natal-cai{to{transform:translate3d(var(--x,20px),105vh,0)}}'
       + '.natal-neve img{position:absolute;top:-50px;border-radius:50%;box-shadow:0 0 0 1.5px #d4a437,0 3px 8px rgba(0,0,0,.3);opacity:.95;will-change:transform;animation:natal-cai-f linear infinite}'
       + '@keyframes natal-cai-f{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--x,20px),55vh,0) rotate(14deg)}100%{transform:translate3d(calc(var(--x,20px) * -.5),112vh,0) rotate(-12deg)}}'
@@ -42,7 +44,9 @@
         var txt = TEXTO;
         if (CONTAGEM) {
             var ano = new Date().getFullYear(), alvo = new Date(ano + '-12-25T00:00:00-03:00'), d = Math.ceil((alvo - new Date()) / 864e5);
-            if (d > 1) txt = 'Faltam ' + d + ' dias para o Natal! ' + TEXTO;
+            var curto = window.innerWidth < 700;
+            if (curto) txt = d > 1 ? 'Faltam ' + d + ' dias para o Natal!' : d === 1 ? 'Falta 1 dia para o Natal!' : 'Feliz Natal!';
+            else if (d > 1) txt = 'Faltam ' + d + ' dias para o Natal! ' + TEXTO;
             else if (d === 1) txt = 'Falta 1 dia para o Natal! ' + TEXTO;
             else txt = 'Feliz Natal! ' + TEXTO;
         }
