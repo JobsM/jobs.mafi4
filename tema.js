@@ -60,6 +60,26 @@
         new MutationObserver(todas).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
         todas();
     }
+
+    // Vídeos do site (inclusive os dos banners): sempre mudos, em loop, sem controles. Autoplay só quando visíveis (economiza bateria).
+    function mudos() {
+        var vs = document.querySelectorAll('video');
+        if (!vs.length) return;
+        var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        vs.forEach(function (v) {
+            v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; v.removeAttribute('controls');
+            v.addEventListener('volumechange', function () { if (!v.muted) v.muted = true; });
+        });
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                var v = e.target;
+                if (v.closest('.vid')) return;        // o vídeo do topo já é controlado pelo tema
+                if (e.isIntersecting && !reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+            });
+        }, { threshold: 0.25 });
+        vs.forEach(function (v) { io.observe(v); });
+    }
     function montar() {
         var b = document.createElement('button');
         b.type = 'button';
@@ -81,6 +101,7 @@
         pintar();
         document.body.appendChild(b);
         videos();
+        mudos();
         fotos();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
