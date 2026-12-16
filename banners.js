@@ -1,11 +1,11 @@
 /* Carrossel dos banners do topo, guiado por JS para o vídeo realmente tocar o tempo prometido:
-   banner 1 (iPhone 18 Pro Max) = 4 s de vídeo rodando; os demais = 4,5 s. O relógio só começa quando o vídeo
+   banner 1 (iPhone 18 Pro Max) = 3 s de vídeo rodando; os demais = 4,5 s. O relógio só começa quando o vídeo
    está de fato tocando (ou após um limite curto, se o navegador barrar o autoplay). O vídeo sempre recomeça do início. */
 (function () {
     var view = document.querySelector('.bn-view'); if (!view) return;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var track = view.querySelector('.bn-track'), slides = [].slice.call(track.children), dots = [].slice.call(document.querySelectorAll('.bn-dots i'));
-    var N = slides.length, DUR = [4000, 4500, 4500, 4500, 0], i = 0, timer = null, hover = false, gen = 0;
+    var N = slides.length, DUR = [3000, 4500, 4500, 4500, 0], i = 0, timer = null, hover = false, gen = 0;
     view.classList.add('js');
     function pos(n, anim) {
         track.style.transition = anim ? '' : 'none';

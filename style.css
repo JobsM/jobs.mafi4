@@ -339,7 +339,7 @@ body {
 
 .hero-badge {
     display: inline-block;
-    background: rgba(0,113,227,0.18);
+    background: rgba(179,22,43,0.18);
     color: #6e6e73;
     padding: 4px 14px;
     border-radius: 20px;
@@ -520,13 +520,13 @@ body {
 .card-destaque-full {
     grid-column: 1 / -1 !important;
     background: #fff;
-    border: 1.5px solid rgba(0,113,227,0.3);
-    box-shadow: 0 6px 24px rgba(0,113,227,0.1);
+    border: 1.5px solid rgba(179,22,43,0.3);
+    box-shadow: 0 6px 24px rgba(179,22,43,0.1);
 }
 
 .card-destaque-full:hover {
-    border-color: rgba(0,113,227,0.6);
-    box-shadow: 0 14px 40px rgba(0,113,227,0.15);
+    border-color: rgba(179,22,43,0.6);
+    box-shadow: 0 14px 40px rgba(179,22,43,0.15);
 }
 
 .destaque-card-body {
@@ -1313,7 +1313,7 @@ body {
 .color-swatch.selected {
     border-color: #1d1d1f;
     transform: scale(1.18);
-    box-shadow: 0 0 12px rgba(0, 113, 227, 0.5);
+    box-shadow: 0 0 12px rgba(179, 22, 43, 0.5);
 }
 
 .apple-hero-cta {
