@@ -1,0 +1,118 @@
+/* =========================================================
+   TEMA ESCURO DE NATAL  (ativo quando <html data-tema="escuro">)
+   Vermelho e dourado como detalhe. Fotos de produto ficam
+   sempre em moldura branca. Para remover o tema: apague este
+   arquivo, tema.js e as duas linhas que os carregam no <head>.
+   ========================================================= */
+
+/* botão de alternar (aparece nos dois temas) */
+.tema-btn{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1d1d1f;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.tema-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tema-btn:focus-visible{outline:3px solid #f0c35a;outline-offset:3px}
+html[data-tema="escuro"] .tema-btn{background:#241517;color:#f6eeee;border-color:#5a3a3d;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 1px rgba(240,195,90,.25)}
+
+html[data-tema="escuro"]{
+  color-scheme:dark;
+  --bg:#0e0809;--surface:#1b1113;--text:#f6eeee;--muted:#b8a8a8;--border:#3b2427;
+  --accent:#c8102e;--accent-hover:#e0143a;--black:#b3162b;
+  --ink:#f6eeee;--line:#3b2427;--soft:#1b1113;--blue:#f0c35a;--navy:#12080a;
+}
+html[data-tema="escuro"] body{background:#0e0809;color:var(--text);position:relative}
+/* brilho de Natal ao fundo, sem pesar */
+html[data-tema="escuro"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 45% at 12% 0%,rgba(200,16,46,.22),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(240,195,90,.10),transparent 70%),radial-gradient(40% 30% at 85% 12%,rgba(240,195,90,.07),transparent 70%)}
+
+/* ---------- cabeçalho, rodapé, botões (home + páginas novas) ---------- */
+html[data-tema="escuro"] header{background:rgba(14,8,9,.88);border-bottom-color:#3b2427}
+html[data-tema="escuro"] nav a:hover,html[data-tema="escuro"] nav a[aria-current]{color:#f0c35a}
+html[data-tema="escuro"] .wa{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .wa:hover{background:#c8102e}
+html[data-tema="escuro"] .wa.blue{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .wa.light{background:transparent;color:#f6eeee;border:1px solid #5a3a3d}
+html[data-tema="escuro"] footer{background:#070304;color:#cdbdbd}
+html[data-tema="escuro"] footer .copy{border-top-color:#2a1b1d}
+html[data-tema="escuro"] footer .social a{background:#241517}
+html[data-tema="escuro"] .float{background:#b3162b}
+
+/* ---------- home ---------- */
+html[data-tema="escuro"] .hero,html[data-tema="escuro"] .duo,html[data-tema="escuro"] .reviews{background:transparent}
+html[data-tema="escuro"] .reviews{border-top-color:#3b2427}
+html[data-tema="escuro"] .vid{border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px rgba(240,195,90,.25),0 20px 60px rgba(0,0,0,.5)}
+html[data-tema="escuro"] .strip{border-bottom-color:#3b2427;color:#cdbdbd}
+html[data-tema="escuro"] .mgrp span+span::before{background:#f0c35a}
+html[data-tema="escuro"] .trust{background:#150d0f;border-bottom-color:#3b2427}
+html[data-tema="escuro"] .air{background:#150d0f;border-color:#3b2427}
+html[data-tema="escuro"] .air img{background:#fafafc;border-radius:24px;padding:clamp(10px,2vw,24px)}
+html[data-tema="escuro"] .duo .pair img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(240,195,90,.10))}
+html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .gbtn a{border-color:#5a3a3d;color:#f6eeee}
+html[data-tema="escuro"] .hero small,html[data-tema="escuro"] .duo small,html[data-tema="escuro"] .eyebrow,html[data-tema="escuro"] .head small,html[data-tema="escuro"] .more{color:#f0c35a}
+html[data-tema="escuro"] .dark{background:#12080a}
+
+/* ---------- cards (home, seminovos, quem somos) ---------- */
+html[data-tema="escuro"] .card{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .card .pic{background:#fff}
+html[data-tema="escuro"] .card .tag{background:transparent;color:#f0c35a;border-color:#6b5226}
+html[data-tema="escuro"] .card h3{color:#f6eeee}
+html[data-tema="escuro"] .card p,html[data-tema="escuro"] .card .cor,html[data-tema="escuro"] .card .obs{color:#b8a8a8}
+html[data-tema="escuro"] .specs span{border-color:#5a3a3d;color:#f6eeee}
+html[data-tema="escuro"] .filtros button{background:#1b1113;color:#f6eeee;border-color:#3b2427}
+html[data-tema="escuro"] .filtros button.on{background:#b3162b;border-color:#b3162b;color:#fff}
+html[data-tema="escuro"] .vazio{border-color:#5a3a3d}
+html[data-tema="escuro"] .foto{background:#1b1113}
+html[data-tema="escuro"] .falta{background:#1b1113;border-color:#5a3a3d;color:#b8a8a8}
+
+/* ---------- formulário "Não achou?" ---------- */
+html[data-tema="escuro"] .pedido{background:#1b1113;box-shadow:0 0 0 1px #3b2427}
+html[data-tema="escuro"] .pedido textarea,html[data-tema="escuro"] .pedido input{background:#0e0809;border-color:#4a2f32;color:#f6eeee}
+html[data-tema="escuro"] .pedido p{color:#b8a8a8}
+html[data-tema="escuro"] .pedido .eyebrow{color:#f0c35a}
+
+/* ---------- catálogo (style.css) ---------- */
+html[data-tema="escuro"] .dropdown-content{background:#1b1113;border:1px solid #3b2427;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+html[data-tema="escuro"] .dropdown-content button,html[data-tema="escuro"] .dropdown-content a{color:#f6eeee !important;background:transparent}
+html[data-tema="escuro"] .dropdown-content button:hover,html[data-tema="escuro"] .dropdown-content a:hover{background-color:#2a191c !important}
+html[data-tema="escuro"] .btn-filtro{background:#1b1113;color:#f6eeee;border-color:#3b2427}
+html[data-tema="escuro"] .btn-filtro:hover{border-color:#f0c35a}
+html[data-tema="escuro"] .btn-filtro.ativo{background:#b3162b;border-color:#b3162b;color:#fff}
+html[data-tema="escuro"] .card-produto{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .card-produto:hover{border-color:#6b5226;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 1px rgba(240,195,90,.2)}
+html[data-tema="escuro"] .img-container,html[data-tema="escuro"] .card-produto .img-container,html[data-tema="escuro"] .section-alt .card-produto .img-container{background:#fff}
+html[data-tema="escuro"] .titulo-produto{color:#f6eeee}
+html[data-tema="escuro"] .btn-comprar{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .btn-comprar:hover{background:#c8102e}
+html[data-tema="escuro"] .btn-cor{border-color:rgba(255,255,255,.35)}
+html[data-tema="escuro"] .selo-popular{background:#f0c35a;color:#2a1a00}
+html[data-tema="escuro"] .selo-destaque{background:#5a3a3d}
+html[data-tema="escuro"] .oficina-line,html[data-tema="escuro"] .oficina-fim,html[data-tema="escuro"] .catalogo-sub{color:#b8a8a8}
+html[data-tema="escuro"] .card-esgotado .titulo-produto{color:#8f7f7f}
+html[data-tema="escuro"] .btn-esgotado{background:transparent !important;color:#f6eeee !important;border-color:#5a3a3d !important}
+html[data-tema="escuro"] .footer{background:#070304}
+
+/* iPhone Duo (recorte com borda clara): no escuro vai numa moldura branca, igual ao vídeo dos iPhones 18 */
+html[data-tema="escuro"] .duo .pair{background:linear-gradient(180deg,#ffffff,#eeeef0);border-radius:28px;padding:clamp(16px,3vw,44px);box-shadow:0 0 0 1px rgba(240,195,90,.25),0 20px 60px rgba(0,0,0,.5);max-width:1000px;margin-left:auto;margin-right:auto}
+html[data-tema="escuro"] .duo .pair img{filter:drop-shadow(0 18px 18px rgba(0,0,0,.22))}
+html[data-tema="escuro"] .section-label{color:#f0c35a}
+
+/* ---------- bikes e páginas de produto (.b-* e .p-*) ---------- */
+html[data-tema="escuro"] .b-hero h1,html[data-tema="escuro"] .p-info h1,html[data-tema="escuro"] .p-sec h2,html[data-tema="escuro"] .p-benef h3,html[data-tema="escuro"] .b-nome,html[data-tema="escuro"] .b-link,html[data-tema="escuro"] .p-specs span:last-child{color:#f6eeee}
+html[data-tema="escuro"] .b-hero p,html[data-tema="escuro"] .b-sub,html[data-tema="escuro"] .p-lede,html[data-tema="escuro"] .p-sec p,html[data-tema="escuro"] .p-benef p,html[data-tema="escuro"] .p-specs span:first-child,html[data-tema="escuro"] .p-note,html[data-tema="escuro"] .oficina-fim,html[data-tema="escuro"] .p-breadcrumb,html[data-tema="escuro"] .p-breadcrumb a{color:#b8a8a8}
+html[data-tema="escuro"] .p-eyebrow{color:#f0c35a}
+html[data-tema="escuro"] .p-breadcrumb a:hover{color:#f0c35a}
+html[data-tema="escuro"] .b-card{background:#1b1113;border-color:#3b2427}
+html[data-tema="escuro"] .b-card:hover{border-color:#6b5226}
+html[data-tema="escuro"] .b-img{background:#fff;margin:14px 14px 0;padding:14px;border-radius:12px}
+html[data-tema="escuro"] .b-body{border-top-color:transparent}
+html[data-tema="escuro"] .b-link--estoque{border-bottom-color:#5a3a3d}
+html[data-tema="escuro"] .b-selo{background:#b3162b}
+html[data-tema="escuro"] .b-selo--out{background:#1b1113;color:#f6eeee;border-color:#5a3a3d}
+html[data-tema="escuro"] .b-placeholder{background:#1b1113;border-color:#5a3a3d}
+html[data-tema="escuro"] .oficina-fim{border-top-color:#3b2427}
+html[data-tema="escuro"] .p-main,html[data-tema="escuro"] .p-thumbs button{background:#fff;border-color:#3b2427}
+html[data-tema="escuro"] .p-thumbs button.is-active{border-color:#f0c35a;box-shadow:0 0 0 2px rgba(240,195,90,.4)}
+html[data-tema="escuro"] .p-specs,html[data-tema="escuro"] .p-specs li,html[data-tema="escuro"] .p-benef div{border-color:#3b2427}
+html[data-tema="escuro"] .p-cta,html[data-tema="escuro"] .p-aviso a{background:#b3162b;color:#fff}
+html[data-tema="escuro"] .p-cta:hover{background:#c8102e}
+html[data-tema="escuro"] .p-cta--out{background:transparent;color:#f6eeee;border:1px solid #5a3a3d}
+html[data-tema="escuro"] .p-cta--out:hover{background:#241517}
+html[data-tema="escuro"] .p-aviso{background:#1b1113;border-color:#3b2427;color:#f6eeee}
