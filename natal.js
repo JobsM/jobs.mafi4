@@ -9,6 +9,7 @@
     var ATE = '2027-01-07';          // some automaticamente a partir deste dia
     var TEXTO = 'Boas festas! Presentes de Natal com 1 ano de garantia e cartão em até 24x.';
     var NEVE = true;                 // flocos leves caindo
+    var FUNKO = 'img/funko-neve.webp'; // medalhão do Funko caindo junto com a neve ('' desliga só o Funko)
 
     if (!ATIVO || new Date() >= new Date(ATE + 'T00:00:00-03:00')) return;
 
@@ -24,6 +25,8 @@
       + '.natal-neve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}'
       + '.natal-neve i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.18);opacity:.8;animation:natal-cai linear infinite}'
       + '@keyframes natal-cai{to{transform:translate3d(var(--x,20px),105vh,0)}}'
+      + '.natal-neve img{position:absolute;top:-80px;border-radius:50%;box-shadow:0 0 0 2px #d4a437,0 6px 14px rgba(0,0,0,.35);opacity:.95;will-change:transform;animation:natal-cai-f linear infinite}'
+      + '@keyframes natal-cai-f{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--x,20px),55vh,0) rotate(14deg)}100%{transform:translate3d(calc(var(--x,20px) * -.5),112vh,0) rotate(-12deg)}}'
       + '@media(prefers-reduced-motion:reduce){.natal-luzes{animation:none}.natal-neve{display:none}}';
     var st = document.createElement('style');
     st.id = 'natal-css';
@@ -53,6 +56,20 @@
             f.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
             f.style.setProperty('--x', (Math.random() * 60 - 30).toFixed(0) + 'px');
             neve.appendChild(f);
+        }
+        if (FUNKO) {
+            var nf = window.innerWidth < 700 ? 3 : 6;
+            for (var j = 0; j < nf; j++) {
+                var im = document.createElement('img');
+                var sz = 38 + Math.random() * 22;
+                im.src = FUNKO; im.alt = ''; im.width = im.height = Math.round(sz);
+                im.decoding = 'async';
+                im.style.left = (6 + (j + Math.random() * 0.8) * (88 / nf)) + '%';
+                im.style.animationDuration = (22 + Math.random() * 14).toFixed(1) + 's';
+                im.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's';
+                im.style.setProperty('--x', (Math.random() * 90 - 45).toFixed(0) + 'px');
+                neve.appendChild(im);
+            }
         }
         document.body.appendChild(neve);
     }
