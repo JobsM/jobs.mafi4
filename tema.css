@@ -146,7 +146,7 @@ html[data-tema="escuro"] .img-container img.nova.halo{filter:drop-shadow(0 0 1px
 html[data-tema="escuro"] .card-produto .img-container.dk,html[data-tema="escuro"] .card-produto .img-container.transp,html[data-tema="escuro"] .card .pic.dk{background:#0e0809;box-shadow:inset 0 0 0 1px #3b2427}
 
 /* celular: botão de tema compacto (só o ícone) para não cobrir o conteúdo */
-@media(max-width:700px){.tema-btn{padding:0;width:44px;justify-content:center;left:12px;bottom:12px}.tema-btn .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:700px){.tema-btn{padding:0;width:36px;justify-content:center;left:12px;bottom:12px}.tema-btn .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* marca em vermelho de Natal (sem azul) */
 .brand b span{color:#ffc400;-webkit-text-stroke:.4px #8a6100;text-shadow:0 0 6px rgba(255,196,0,.55),0 1px 0 rgba(120,80,0,.35)}
@@ -165,3 +165,26 @@ html[data-tema="escuro"] .reviews{background:transparent}
 html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
 html[data-tema="escuro"] .est{color:#f0c35a}
 html[data-tema="escuro"] .gbtn a{border-color:#f0c35a;color:#f0c35a}
+
+/* ===== Minimalista: botão de tema discreto, brilhinhos nas marcas, luz fina nos cards ===== */
+.tema-btn{min-height:36px;width:36px;padding:0;justify-content:center;gap:0;left:12px;bottom:12px;opacity:.88;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.tema-btn:hover,.tema-btn:focus-visible{opacity:1}
+.tema-btn .chip{width:26px;height:26px}
+.tema-btn .tm-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[data-tema="escuro"] .tema-btn{box-shadow:0 3px 14px rgba(0,0,0,.5),0 0 0 1px rgba(240,195,90,.2)}
+
+.brand b,.brand-logo-title{position:relative}
+.brand b::before,.brand b::after,.brand-logo-title::before,.brand-logo-title::after{content:"";position:absolute;width:7px;height:7px;pointer-events:none;opacity:0;
+ background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:brilhinho 4.2s ease-in-out infinite}
+.brand b::before,.brand-logo-title::before{top:-5px;right:12%}
+.brand b::after,.brand-logo-title::after{bottom:-3px;left:30%;width:5px;height:5px;animation-delay:-2.1s}
+html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after,html[data-tema="claro"] .brand-logo-title::before,html[data-tema="claro"] .brand-logo-title::after{background:#f2b800}
+.brand-logo-title::before,.brand-logo-title::after{background:#ffe27a}
+@keyframes brilhinho{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}82%{opacity:.95;transform:scale(1) rotate(45deg)}92%{opacity:0;transform:scale(.4) rotate(90deg)}}
+
+.grid>.card{position:relative}
+.grid>.card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;border:1px solid rgba(240,195,90,.55);box-shadow:0 0 12px rgba(240,195,90,.22);opacity:.35;animation:luz-borda 5s ease-in-out infinite}
+.grid>.card:nth-child(2n)::after{animation-delay:-2.5s}
+html[data-tema="claro"] .grid>.card::after{border-color:rgba(214,160,20,.6);box-shadow:0 0 10px rgba(240,190,60,.3)}
+@keyframes luz-borda{0%,100%{opacity:.2}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.brand b::before,.brand b::after,.brand-logo-title::before,.brand-logo-title::after{animation:none;opacity:0}.grid>.card::after{animation:none;opacity:.45}}
