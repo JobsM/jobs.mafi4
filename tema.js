@@ -30,7 +30,7 @@
             var esc = raiz.getAttribute('data-tema') === 'escuro';
             vs.forEach(function (v) {
                 var ativo = v.classList.contains('vid-escuro') === esc;
-                if (ativo && !reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+                if (ativo && !reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); if (v.closest('.bn')) { try { v.currentTime = 0; } catch (x) {} } }
             });
         }
         new MutationObserver(sincronizar).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
@@ -75,7 +75,7 @@
             es.forEach(function (e) {
                 var v = e.target;
                 if (v.closest('.vid')) return;        // o vídeo do topo já é controlado pelo tema
-                if (e.isIntersecting && !reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+                if (e.isIntersecting && !reduz) { if (v.closest('.bn') && v.paused) { try { v.currentTime = 0; } catch (x) {} } var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); if (v.closest('.bn')) { try { v.currentTime = 0; } catch (x) {} } }
             });
         }, { threshold: 0.25 });
         vs.forEach(function (v) { io.observe(v); });

@@ -188,9 +188,9 @@ html[data-tema="escuro"] .glass-cta .glass-face{box-shadow:0 12px 34px rgba(225,
 /* ===== Banners em movimento (CSS puro, leve) ===== */
 .banners{padding:clamp(14px,2.2vw,28px) 0 0}.banners+.duo{padding-top:clamp(28px,5vw,56px)}
 .bn-view{overflow:hidden;border-radius:26px;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.bn-track{display:flex;width:500%;animation:bn-slide 18s cubic-bezier(.65,0,.35,1) infinite}
+.bn-track{display:flex;width:500%;animation:bn-slide 17.5s cubic-bezier(.65,0,.35,1) infinite}
 @media(hover:hover){.bn-view:hover .bn-track{animation-play-state:paused}}
-@keyframes bn-slide{0%,21%{transform:translate3d(0,0,0)}25%,46%{transform:translate3d(-20%,0,0)}50%,71%{transform:translate3d(-40%,0,0)}75%,96%{transform:translate3d(-60%,0,0)}100%{transform:translate3d(-80%,0,0)}}
+@keyframes bn-slide{0%,20%{transform:translate3d(0,0,0)}22.857%,45.714%{transform:translate3d(-20%,0,0)}48.571%,71.429%{transform:translate3d(-40%,0,0)}74.286%,97.143%{transform:translate3d(-60%,0,0)}100%{transform:translate3d(-80%,0,0)}}
 .bn{position:relative;flex:0 0 20%;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:16px;min-height:clamp(220px,28vw,320px);padding:clamp(22px,4vw,48px) clamp(22px,5vw,64px);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate}
 .bn::before{content:"";position:absolute;width:70%;aspect-ratio:1;right:-12%;top:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,0) 65%);animation:bn-glow 7s ease-in-out infinite;z-index:-1;will-change:transform}
 .bn::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:bn-sheen 6s ease-in-out infinite;z-index:-1}
@@ -210,9 +210,9 @@ html[data-tema="escuro"] .glass-cta .glass-face{box-shadow:0 12px 34px rgba(225,
 .bn-semi{background:linear-gradient(135deg,#1b1113 0%,#3b2427 55%,#6b4a1e 100%)}
 .bn-bike{background:linear-gradient(135deg,#0a2a22 0%,#0f5a45 60%,#073024 100%)}
 .bn-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.bn-dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;animation:bn-dot 18s linear infinite}
-.bn-dots i:nth-child(2){animation-delay:4.5s}.bn-dots i:nth-child(3){animation-delay:9s}.bn-dots i:nth-child(4){animation-delay:13.5s}
-@keyframes bn-dot{0%,24%{opacity:1;transform:scale(1.35)}26%,100%{opacity:.25;transform:scale(1)}}
+.bn-dots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25;animation:bn-dot 17.5s linear infinite}
+.bn-dots i:nth-child(2){animation-delay:4s}.bn-dots i:nth-child(3){animation-delay:8.5s}.bn-dots i:nth-child(4){animation-delay:13s}
+@keyframes bn-dot{0%,21%{opacity:1;transform:scale(1.35)}23%,100%{opacity:.25;transform:scale(1)}}
 /* banner com vídeo de fundo (sempre mudo): <video class="bn-video" muted loop playsinline autoplay src="..."></video> dentro de .bn */
 .bn-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 .bn-video+.bn-veu,.bn:has(.bn-video)::before{opacity:.0}
