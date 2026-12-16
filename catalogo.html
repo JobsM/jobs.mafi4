@@ -2,10 +2,11 @@
 <html lang="pt-br">
 
 <head>
+<script>if(/[?&]cat=bike/.test(location.search))location.replace("bikes.html");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | Steve Jobs Imports</title>
-    <meta name="description" content="Catálogo completo de produtos: iPhones, Macs, iPads, Apple Watch, AirPods, Bikes Elétricas, Óculos e Video Games. Filtre por categoria e consulte via WhatsApp.">
+    <meta name="description" content="Catálogo completo de produtos: iPhones, Macs, iPads, Apple Watch, AirPods, Óculos e Video Games. Filtre por categoria e consulte via WhatsApp.">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
 
@@ -48,7 +49,6 @@
                     <button onclick="filtrarProdutos('ipad')">iPad</button>
                     <button onclick="filtrarProdutos('watch')">Apple Watch</button>
                     <button onclick="filtrarProdutos('airpods')">AirPods</button>
-                    <button onclick="filtrarProdutos('bike')">Bikes Elétricas</button>
                     <button onclick="filtrarProdutos('samsung')">Samsung</button>
                     <button onclick="filtrarProdutos('oculos')">Óculos</button>
                     <button onclick="filtrarProdutos('videogames')">Video Games</button>
@@ -68,7 +68,7 @@
              CABEÇALHO DO CATÁLOGO
              ============================ -->
         <div class="catalogo-header">
-            <p class="section-label">Steve Mobile &amp; Steve Jobs Imports</p>
+            <p class="section-label">Steve Jobs Imports</p>
             <h1 class="catalogo-titulo">Catálogo Completo</h1>
             <p class="catalogo-sub">Escolha por categoria ou busque pelo nome. Se preferir, fala com a gente — a gente acha pra você.</p>
                 <p class="oficina-line"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Montagem, revisão e garantia na nossa oficina própria.</p>
@@ -81,7 +81,6 @@
                 <button class="btn-filtro" onclick="filtrarProdutos('ipad'); setFiltroAtivo(this)">iPad</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('watch'); setFiltroAtivo(this)">Apple Watch</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('airpods'); setFiltroAtivo(this)">AirPods</button>
-                <button class="btn-filtro" onclick="filtrarProdutos('bike'); setFiltroAtivo(this)">Bikes</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('samsung'); setFiltroAtivo(this)">Samsung</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('oculos'); setFiltroAtivo(this)">Óculos</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('videogames'); setFiltroAtivo(this)">Video Games</button>
@@ -722,7 +721,6 @@
                     </div>
                 </article>
 
-                <!-- ── Bike X50 PRO ── -->
                 
 
                 
@@ -731,229 +729,7 @@
 
                 
 
-                <!-- ── Bike V9 Max ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v9max.webp" alt="Bike Elétrica V9 Max 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V9 Max</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20V9%20Max%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
-                
-
-                <!-- ── Bike V40 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Lançamento</span>
-                    <div class="img-container">
-                        <img src="./img/v40-1.webp" alt="Bike Elétrica V40 Pro 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V40 Pro</h3>
-                        <a href="v40.html" class="btn-whatsapp btn-detalhes">Ver Detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V20 (Esgotado) ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v20.webp" alt="Bike Elétrica V20" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V20</h3>
-                        <a href="https://wa.me/5548984023936?text=Tenho interesse na V20!" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
-                    </div>
-                </article>
-
-                                <!-- ── Bike D50 Cross ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/d50-cross-1.webp" alt="Bike Elétrica D50 Cross" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica D50 Cross</h3>
-                        <a href="d50-cross.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V8 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v8-pro-1.webp" alt="V8 Pro" loading="lazy" width="400" height="400">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V8 Pro</h3>
-                        <a href="v8-pro.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V8 Pro S ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v8-pro-s-1.webp" alt="V8 Pro S" loading="lazy" width="400" height="400">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V8 Pro S</h3>
-                        <a href="v8-pro-s.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter M28 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/m28-capa-produto-main.webp" alt="Scooter elétrica M28 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter M28</h3>
-                        <a href="scooter-m28.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter S20 Pro ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-s20-pro-1.webp" alt="Scooter S20 Pro" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter S20 Pro</h3>
-                        <a href="scooter-s20-pro.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N77 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n77-1.webp" alt="Scooter N77" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N77</h3>
-                        <a href="scooter-n77.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter X18 Plus ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-x18-plus-1.webp" alt="Scooter X18 Plus" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter X18 Plus</h3>
-                        <a href="scooter-x18-plus.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N7 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n7-1.webp" alt="Scooter N7" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N7</h3>
-                        <a href="scooter-n7.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Triciclo Elétrico ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/triciclo-eletrico-1.webp" alt="Triciclo Elétrico" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Triciclo Elétrico</h3>
-                        <a href="triciclo-eletrico.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── V15 Sport ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/v15-sport-1.webp" alt="V15 Sport" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">V15 Sport</h3>
-                        <a href="v15-sport.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── X50 Pro Action ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/x50-action-1.webp" alt="X50 Pro Action" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">X50 Pro Action</h3>
-                        <a href="x50-action.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter X1 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-x1-1.webp" alt="Scooter X1" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter X1</h3>
-                        <a href="scooter-x1.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-                <!-- ── Scooter N5 ── -->
-                <article class="card-produto reveal" data-categoria="bike">
-                    <span class="selo-lancamento">Novo</span>
-                    <div class="img-container">
-                        <img src="./img/scooter-n5-1.webp" alt="Scooter N5" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Scooter N5</h3>
-                        <a href="scooter-n5.html" class="btn-comprar">Ver detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V35 ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/v35.webp" alt="Bike Elétrica V35" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V35</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20V35%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike V20 Mini ── -->
-                <article class="card-produto reveal" data-categoria="bike lancamento">
-                    <span class="selo-lancamento">Lançamento</span>
-                    <div class="img-container">
-                        <img src="./img/v20-mini-1.webp" alt="Bike Elétrica V20 Mini" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica V20 Mini</h3>
-                        <a href="v20-mini.html" class="btn-whatsapp btn-detalhes">Ver Detalhes</a>
-                    </div>
-                </article>
-
-                <!-- ── Bike X30 ── -->
-                <article class="card-produto card-esgotado reveal" data-categoria="bike lancamento">
-                    <span class="selo-esgotado">Esgotado</span>
-                    <div class="img-container">
-                        <img src="./img/x30inow-show.webp" alt="Bike Elétrica X30 1000W" loading="lazy">
-                    </div>
-                    <div class="info-container">
-                        <h3 class="titulo-produto">Bike Elétrica X30</h3>
-                        <a href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Queria%20ser%20avisado%20quando%20a%20X30%20voltar%20ao%20estoque." target="_blank" rel="noopener noreferrer" class="btn-comprar btn-esgotado">Pedir reposição</a>
-                    </div>
-                </article>
-
-                
-
-                
-
-                <!-- ── Óculos Oakley x Meta Vanguards ── -->
+<!-- ── Óculos Oakley x Meta Vanguards ── -->
                 <article class="card-produto reveal" data-categoria="oculos lancamento">
                     <span class="selo-novo">Novo</span>
                     <div class="img-container">
@@ -1009,7 +785,7 @@
     <div><small class="eyebrow">Não achou?</small><h2>Procura algo que não está no site?</h2><p>Escreve o que você quer e a gente procura pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
     <form class="pedido-form">
       <label for="p-produto">O que você procura?</label>
-      <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou uma bike para 120 kg"></textarea>
+      <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou um iPad Pro de 13 polegadas"></textarea>
       <label for="p-nome">Seu nome (opcional)</label>
       <input id="p-nome" name="nome" autocomplete="given-name">
       <button class="btn-comprar" type="submit">Enviar no WhatsApp</button>
