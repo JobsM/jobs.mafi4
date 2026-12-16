@@ -174,12 +174,11 @@ html[data-tema="escuro"] .gbtn a{border-color:#f0c35a;color:#f0c35a}
 html[data-tema="escuro"] .tema-btn{box-shadow:0 3px 14px rgba(0,0,0,.5),0 0 0 1px rgba(240,195,90,.2)}
 
 .brand b,.brand-logo-title{position:relative}
-.brand b::before,.brand b::after,.brand-logo-title::before,.brand-logo-title::after{content:"";position:absolute;width:7px;height:7px;pointer-events:none;opacity:0;
+.brand b::before,.brand b::after{content:"";position:absolute;width:7px;height:7px;pointer-events:none;opacity:0;
  background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:brilhinho 4.2s ease-in-out infinite}
-.brand b::before,.brand-logo-title::before{top:-5px;right:12%}
-.brand b::after,.brand-logo-title::after{bottom:-3px;left:30%;width:5px;height:5px;animation-delay:-2.1s}
-html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after,html[data-tema="claro"] .brand-logo-title::before,html[data-tema="claro"] .brand-logo-title::after{background:#f2b800}
-.brand-logo-title::before,.brand-logo-title::after{background:#ffe27a}
+.brand b::before{top:-5px;right:12%}
+.brand b::after{bottom:-3px;left:30%;width:5px;height:5px;animation-delay:-2.1s}
+html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after{background:#f2b800}
 @keyframes brilhinho{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}82%{opacity:.95;transform:scale(1) rotate(45deg)}92%{opacity:0;transform:scale(.4) rotate(90deg)}}
 
 .grid>.card{position:relative}
@@ -187,4 +186,4 @@ html[data-tema="claro"] .brand b::before,html[data-tema="claro"] .brand b::after
 .grid>.card:nth-child(2n)::after{animation-delay:-2.5s}
 html[data-tema="claro"] .grid>.card::after{border-color:rgba(214,160,20,.6);box-shadow:0 0 10px rgba(240,190,60,.3)}
 @keyframes luz-borda{0%,100%{opacity:.2}50%{opacity:.8}}
-@media(prefers-reduced-motion:reduce){.brand b::before,.brand b::after,.brand-logo-title::before,.brand-logo-title::after{animation:none;opacity:0}.grid>.card::after{animation:none;opacity:.45}}
+@media(prefers-reduced-motion:reduce){.brand b::before,.brand b::after{animation:none;opacity:0}.grid>.card::after{animation:none;opacity:.45}}
