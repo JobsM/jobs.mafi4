@@ -140,3 +140,12 @@ html[data-tema="escuro"] .card-produto .img-container.dk,html[data-tema="escuro"
 .brand b span{color:#b3162b}
 html[data-tema="escuro"] .brand b span{color:#e0223a}
 ::selection{background:#b3162b;color:#fff}
+
+/* ===== Botões "Consultar no WhatsApp" nos cards: cabem inteiros no celular (texto quebra, sem estourar) ===== */
+.card .wa,.card-produto .btn-comprar,.b-card .b-btn{box-sizing:border-box;max-width:100%;min-width:0}
+@media(max-width:700px){
+  .card .wa,.card-produto .btn-comprar{display:flex;width:100%;white-space:normal!important;text-align:center;line-height:1.15;font-size:13px!important;padding:10px 12px!important;min-height:46px;overflow-wrap:anywhere;hyphens:auto}
+  .card,.card-produto{min-width:0}
+  .card h3,.titulo-produto{overflow-wrap:anywhere}
+}
+@media(max-width:380px){.card .wa,.card-produto .btn-comprar{font-size:12px!important;padding:9px 8px!important}}
