@@ -1,3 +1,18 @@
+/* Altura do banner = espaço realmente visível abaixo do cabeçalho (Safari com barra inferior). Calcula 1x e ao mudar a largura. */
+(function () {
+    var sec = document.querySelector('.banners'); if (!sec) return;
+    var ult = 0;
+    function fit() {
+        var w = window.innerWidth; if (w === ult) return; ult = w;
+        var topo = sec.getBoundingClientRect().top + (window.pageYOffset || 0);
+        var vh = (document.documentElement.clientHeight || window.innerHeight);
+        var h = Math.round(vh - topo);
+        if (w > 700) { sec.style.removeProperty('--bnh'); return; }
+        sec.style.setProperty('--bnh', Math.max(400, Math.min(780, h)) + 'px');
+    }
+    fit(); window.addEventListener('resize', fit); window.addEventListener('orientationchange', function () { ult = 0; setTimeout(fit, 250); });
+    window.addEventListener('load', function () { ult = 0; fit(); });
+})();
 /* Carrossel dos banners do topo, guiado por JS para o vídeo realmente tocar o tempo prometido:
    todos os banners = 3 s no total (incluindo a transição de 0,4 s). O vídeo sempre recomeça do início. */
 (function () {
