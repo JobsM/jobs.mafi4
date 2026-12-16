@@ -86,14 +86,24 @@
         for (var i = 0; i < qtd; i++) {
             var f = document.createElement('i');
             var s = 3 + Math.random() * 4;
-            if (Math.random() < 0.3) { f.className = ['c-v', 'c-r', 'c-a'][Math.floor(Math.random() * 3)]; s = 2.5 + Math.random() * 2; }
             f.style.left = (Math.random() * 100) + '%';
             f.style.width = f.style.height = s + 'px';
-            if (!f.className) f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+            f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
             f.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
             f.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
             f.style.setProperty('--x', (Math.random() * 60 - 30).toFixed(0) + 'px');
             neve.appendChild(f);
+            if (Math.random() < 0.3) {   // 30% de chance de um floco colorido pequeno extra
+                var g = document.createElement('i');
+                var t = 2.5 + Math.random() * 2;
+                g.className = ['c-v', 'c-r', 'c-a'][Math.floor(Math.random() * 3)];
+                g.style.left = (Math.random() * 100) + '%';
+                g.style.width = g.style.height = t + 'px';
+                g.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
+                g.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+                g.style.setProperty('--x', (Math.random() * 60 - 30).toFixed(0) + 'px');
+                neve.appendChild(g);
+            }
         }
         if (FUNKO) {
             var nf = window.innerWidth < 700 ? 3 : 5;
