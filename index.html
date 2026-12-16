@@ -227,6 +227,10 @@ html[data-tema="escuro"] .glass-cta .glass-face{box-shadow:0 12px 34px rgba(225,
 @media(prefers-reduced-motion:reduce){.bn-v::after{animation:none}}
 @media(max-width:700px){.bn{grid-template-columns:1fr;gap:6px;text-align:left;padding:24px 22px 18px}.bn-art{order:-1;justify-self:end;position:absolute;right:14px;top:14px;opacity:.9}.bn-art img{max-height:92px;width:auto}.bn-art .bn-medal{width:84px}.bn-art svg{width:78px}.bn h3{max-width:11ch;margin-top:0}.bn p{max-width:none}.bn small{max-width:60%}}
 @media(prefers-reduced-motion:reduce){.bn-track{animation:none;width:400%;overflow-x:auto;scroll-snap-type:x mandatory}.bn:nth-child(5){display:none}.bn{flex:0 0 25%;scroll-snap-align:start}.bn::before,.bn::after,.bn-art img,.bn-art svg,.bn-dots i{animation:none}.bn-view{overflow-x:auto}}
+.bn-view.js .bn-track{animation:none;transition:transform .5s cubic-bezier(.65,0,.35,1);will-change:transform}
+.bn-view.js~.bn-dots i,.banners .bn-dots i.on{animation:none}
+.banners .bn-dots i{transition:opacity .3s,transform .3s}
+.banners .bn-dots i.on{opacity:1;transform:scale(1.35)}
 
 /* ===== Banners em TELA CHEIA no topo ===== */
 .banners{--bnh:clamp(480px,calc(100vh - 64px),940px);--bnh:clamp(480px,calc(100svh - 64px),940px);padding:0;position:relative;background:#0e0809}
@@ -311,13 +315,13 @@ html[data-tema="escuro"] .glass-cta .glass-face{box-shadow:0 12px 34px rgba(225,
 </div></section>
 <section id="nao-achou" style="padding-top:0"><div class="wrap">
   <div class="pedido">
-    <div><small class="eyebrow">Não achou?</small><h2>Procura algo que não está no site?</h2><p>Escreve o que você quer e a gente procura pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+    <div><small class="eyebrow">Sob encomenda</small><h2>Não está no site? A gente consegue pra você.</h2><p>Diga o produto que você quer e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
     <form class="pedido-form">
-      <label for="p-produto">O que você procura?</label>
+      <label for="p-produto">Qual produto você quer?</label>
       <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou um iPad Pro de 13 polegadas"></textarea>
       <label for="p-nome">Seu nome (opcional)</label>
       <input id="p-nome" name="nome" autocomplete="given-name">
-      <button class="wa blue" type="submit">Enviar no WhatsApp</button>
+      <button class="wa blue" type="submit">Pedir no WhatsApp</button>
     </form>
   </div>
 </div></section>
@@ -341,6 +345,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }</script>
 <script src="pedido.js"></script>
+<script src="banners.js"></script>
 <script src="natal.js"></script>
 </body>
 </html>
