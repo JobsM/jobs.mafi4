@@ -34,7 +34,12 @@
       + '.card-produto:hover,.card:hover{box-shadow:0 0 0 1px rgba(200,16,46,.35),0 8px 26px rgba(200,16,46,.14)}}'
       + '.natal-neve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}'
       + '.natal-neve i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(190,225,255,.75);opacity:.8;animation:natal-cai linear infinite}'
-      + 'html[data-tema="claro"] .natal-neve i{background:#bcd7ff;box-shadow:0 0 4px rgba(120,170,255,.6)}'
+      + '.natal-neve i{box-shadow:0 0 6px 1px rgba(255,255,255,.7)}'
+      + 'html[data-tema="claro"] .natal-neve i{background:#fff;box-shadow:0 0 0 1px rgba(60,40,40,.22),0 1px 4px rgba(60,40,40,.25)}'
+      + '.natal-neve i.c-v{background:#18c964;box-shadow:0 0 7px 2px rgba(24,201,100,.85)}'
+      + '.natal-neve i.c-r{background:#ff1f3d;box-shadow:0 0 7px 2px rgba(255,31,61,.85)}'
+      + '.natal-neve i.c-a{background:#ffd21f;box-shadow:0 0 7px 2px rgba(255,210,31,.9)}'
+      + 'html[data-tema] .natal-neve i.c-v,html[data-tema] .natal-neve i.c-r,html[data-tema] .natal-neve i.c-a{opacity:1}'
       + '@keyframes natal-cai{to{transform:translate3d(var(--x,20px),105vh,0)}}'
       + '.natal-neve img{position:absolute;top:-50px;border-radius:50%;box-shadow:0 0 0 1.5px #d4a437,0 3px 8px rgba(0,0,0,.3);opacity:.95;will-change:transform;animation:natal-cai-f linear infinite}'
       + '@keyframes natal-cai-f{0%{transform:translate3d(0,0,0) rotate(-12deg)}50%{transform:translate3d(var(--x,20px),55vh,0) rotate(14deg)}100%{transform:translate3d(calc(var(--x,20px) * -.5),112vh,0) rotate(-12deg)}}'
@@ -77,13 +82,14 @@
         var neve = document.createElement('div');
         neve.className = 'natal-neve';
         neve.setAttribute('aria-hidden', 'true');
-        var qtd = window.innerWidth < 700 ? 12 : 22;
+        var qtd = window.innerWidth < 700 ? 18 : 32;
         for (var i = 0; i < qtd; i++) {
             var f = document.createElement('i');
             var s = 3 + Math.random() * 4;
+            if (Math.random() < 0.3) { f.className = ['c-v', 'c-r', 'c-a'][Math.floor(Math.random() * 3)]; s = 2.5 + Math.random() * 2; }
             f.style.left = (Math.random() * 100) + '%';
             f.style.width = f.style.height = s + 'px';
-            f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+            if (!f.className) f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
             f.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + 's';
             f.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
             f.style.setProperty('--x', (Math.random() * 60 - 30).toFixed(0) + 'px');
