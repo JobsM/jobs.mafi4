@@ -52,6 +52,8 @@
                 </div>
             </div>
             <a href="index.html">Home</a>
+            <a href="seminovos.html">Seminovos</a>
+            <a href="quem-somos.html">Quem somos</a>
             <a href="https://wa.me/5548984023936" target="_blank" rel="noopener noreferrer">Contato</a>
             <a href="index.html#avaliacoes">Avaliações</a>
         </nav>
@@ -80,6 +82,7 @@
                 <button class="btn-filtro" onclick="filtrarProdutos('oculos'); setFiltroAtivo(this)">Óculos</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('videogames'); setFiltroAtivo(this)">Video Games</button>
                 <button class="btn-filtro" onclick="filtrarProdutos('lancamento'); setFiltroAtivo(this)">Lançamentos</button>
+                <a class="btn-filtro" href="seminovos.html">Seminovos</a>
             </div>
         </div>
 
@@ -90,34 +93,29 @@
             <div class="grade-produtos" id="grade-catalogo">
 
                 <!-- ── iPhone 18 Pro Max (lançamento) ── -->
-                <article class="card-produto card-destaque-full reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Lançamento</span>
-                    <div class="destaque-card-body">
-                        <div class="img-container" style="height: 280px; margin-bottom: 0; background: #f0f0f0;">
-                            <img src="./img/hero-iphone18-dark-cherry.webp" alt="iPhone 18 Pro Max Dark Cherry" loading="lazy">
-                        </div>
-                        <div class="info-container" style="text-align: left;">
-                            <h3 class="titulo-produto" style="text-align: left; font-size: 26px; font-weight: 800; min-height: auto; margin-bottom: 10px;">iPhone 18 Pro Max</h3>
-                            <p style="font-size: 15px; color: #6e6e73; margin-bottom: 20px; line-height: 1.55;">
-                                Chip Apple A20 Pro em 2nm, câmera 50MP com abertura variável, Dynamic Island 35% menor e 5G via satélite.
-                            </p>
-                            <div class="selector-cores" style="margin-bottom: 24px;">
-                                <p class="cor-label">Escolha a cor</p>
-                                <div class="cores-container" style="justify-content: flex-start;">
-                                    <button class="btn-cor" style="background-color:#5c1b2a;" title="Dark Cherry" onclick="mudarCor(this,'./img/hero-iphone18-dark-cherry.webp','iPhone 18 Pro Max Dark Cherry')"></button>
-                                    <button class="btn-cor" style="background-color:#9dc3dc;" title="Light Blue"  onclick="mudarCor(this,'./img/cor-light-blue.webp','iPhone 18 Pro Max Light Blue')"></button>
-                                    <button class="btn-cor" style="background-color:#3f4144;" title="Dark Gray"   onclick="mudarCor(this,'./img/cor-dark-gray.webp','iPhone 18 Pro Max Dark Gray')"></button>
-                                    <button class="btn-cor" style="background-color:#d1d1cf;" title="Silver"      onclick="mudarCor(this,'./img/cor-silver.webp','iPhone 18 Pro Max Silver')"></button>
-                                </div>
+                    <div class="img-container">
+                        <img src="./img/hero-iphone18-dark-cherry.webp" alt="iPhone 18 Pro Max Dark Cherry" loading="lazy">
+                    </div>
+                    <div class="info-container">
+                        <h3 class="titulo-produto">iPhone 18 Pro Max Dark Cherry</h3>
+                        <div class="selector-cores">
+                            <p class="cor-label">Escolha a cor</p>
+                            <div class="cores-container">
+                                <button class="btn-cor" style="background-color:#5c1b2a;" title="Dark Cherry" onclick="mudarCor(this,'./img/hero-iphone18-dark-cherry.webp','iPhone 18 Pro Max Dark Cherry')"></button>
+                                <button class="btn-cor" style="background-color:#9dc3dc;" title="Light Blue"  onclick="mudarCor(this,'./img/cor-light-blue.webp','iPhone 18 Pro Max Light Blue')"></button>
+                                <button class="btn-cor" style="background-color:#3f4144;" title="Dark Gray"   onclick="mudarCor(this,'./img/cor-dark-gray.webp','iPhone 18 Pro Max Dark Gray')"></button>
+                                <button class="btn-cor" style="background-color:#d1d1cf;" title="Silver"      onclick="mudarCor(this,'./img/cor-silver.webp','iPhone 18 Pro Max Silver')"></button>
                             </div>
-                            <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" class="btn-comprar" style="display: inline-flex; width: auto; padding: 15px 30px;">Comprar agora &rsaquo;</a>
                         </div>
+                        <a href="https://wa.me/5548984023936?text=Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer" class="btn-comprar">Consultar via WhatsApp</a>
                     </div>
                 </article>
 
 
                 <!-- ── iPhone 18 Pro ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Lançamento</span>
                     <div class="img-container">
                         <img src="./img/iphone18-card.webp" alt="iPhone 18 Pro" loading="lazy">
@@ -129,7 +127,7 @@
                 </article>
 
                 <!-- ── iPhone Duo ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-lancamento">Novo</span>
                     <div class="img-container">
                         <img src="./img/duo-azul.webp" alt="iPhone Duo" loading="lazy">
@@ -148,7 +146,7 @@
                 </article>
 
                 <!-- ── iPhone 17 Pro Max ── -->
-                <article class="card-produto card-destaque reveal" data-categoria="iphone lancamento">
+                <article class="card-produto reveal" data-categoria="iphone lancamento">
                     <span class="selo-popular">Mais Vendido</span>
                     <div class="img-container">
                         <img src="./img/17pro.webp" alt="iPhone 17 Pro Max" loading="lazy">
@@ -828,6 +826,20 @@
 
             </div><!-- /grade-produtos -->
         </section>
+
+        <section class="section-editorial" id="nao-achou" style="padding-top:0"><div>
+  <div class="pedido">
+    <div><small class="eyebrow">Não achou?</small><h2>Procura algo que não está no site?</h2><p>Escreve o que você quer e a gente procura pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
+    <form class="pedido-form">
+      <label for="p-produto">O que você procura?</label>
+      <textarea id="p-produto" name="produto" required placeholder="Ex.: MacBook Pro M5 16 polegadas, ou uma bike para 120 kg"></textarea>
+      <label for="p-nome">Seu nome (opcional)</label>
+      <input id="p-nome" name="nome" autocomplete="given-name">
+      <button class="btn-comprar" type="submit">Enviar no WhatsApp</button>
+    </form>
+  </div>
+</div></section>
+
         <p class="oficina-fim"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Temos oficina própria especializada e peças de reposição.</p>
 
 
@@ -857,6 +869,8 @@
     </a>
 
     <script src="script.js"></script>
+    <script src="pedido.js"></script>
+    <script src="natal.js"></script>
     <script>
     (function () {
         var menu = document.querySelector('.dropdown-menu');
