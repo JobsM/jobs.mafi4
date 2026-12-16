@@ -107,6 +107,7 @@ html[data-tema="escuro"] .p-breadcrumb a:hover{color:#f0c35a}
 html[data-tema="escuro"] .b-card{background:#1b1113;border-color:#3b2427}
 html[data-tema="escuro"] .b-card:hover{border-color:#6b5226}
 html[data-tema="escuro"] .b-img{background:#fff;margin:14px 14px 0;padding:14px;border-radius:12px}
+html[data-tema="escuro"] .b-img.dk{background:#0e0809;box-shadow:inset 0 0 0 1px #3b2427}
 html[data-tema="escuro"] .b-body{border-top-color:transparent}
 html[data-tema="escuro"] .b-link--estoque{border-bottom-color:#5a3a3d}
 html[data-tema="escuro"] .b-selo{background:#b3162b}

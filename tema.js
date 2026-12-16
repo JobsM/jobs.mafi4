@@ -39,20 +39,20 @@
 
     // Fotos de fundo branco: no modo escuro usa a versão com o fundo na cor do site (produto idêntico, só o fundo muda).
     // As versões ficam em img/escuro/ com o mesmo nome. Para uma foto nova, gere a versão e acrescente o nome aqui.
-    var ESCURAS = ['iphone18-card.webp','16e.webp','14pro.webp','iphone16.webp','11.webp','12.webp','12promax.webp','13.webp','13promax.webp','13prosev.webp','14sev.webp','15prosev.webp','16pro.webp','16sev.webp','17air.webp','17azul.webp','17branco.webp','17lavanda.webp','17preto.webp','17pro-blue.webp','17pro-silver.webp','17pro.webp','17salvia.webp','imac.webp','imacpro.webp','ipadairm5.webp','ipadprom2.webp','ipadprom4.webp','iphone-11pro-cinza.webp','iphone-11pro-prata.webp','iphone-12pro-azul.webp','iphone-12pro-grafite.webp','iphone-16promax-desert.webp','iphone-16promax-preto.webp','macbookairM5-midnight.webp','macbookairM5-silver.webp','macbookairM5-skyblue.webp','macbookairM5-starlight.webp','macbookprom5.webp'];
+    var ESCURAS = ['iphone18-card.webp','16e.webp','14pro.webp','iphone16.webp','11.webp','12.webp','12promax.webp','13.webp','13promax.webp','13prosev.webp','14sev.webp','15prosev.webp','16pro.webp','16sev.webp','17air.webp','17azul.webp','17branco.webp','17lavanda.webp','17preto.webp','17pro-blue.webp','17pro-silver.webp','17pro.webp','17salvia.webp','imac.webp','imacpro.webp','ipadairm5.webp','ipadprom2.webp','ipadprom4.webp','iphone-11pro-cinza.webp','iphone-11pro-prata.webp','iphone-12pro-azul.webp','iphone-12pro-grafite.webp','iphone-16promax-desert.webp','iphone-16promax-preto.webp','macbookairM5-midnight.webp','macbookairM5-silver.webp','macbookairM5-skyblue.webp','macbookairM5-starlight.webp','macbookprom5.webp','airpods4.webp','airpodspro3.webp','applewatchSE3.webp','applewatchseries11.webp','applewatchultra3.webp','applewatchultra.webp','d50-cross-1.webp','v20-mini-1.webp','v20.webp','v35.webp','v40-1.webp','v9max.webp','oculosmetaquest3.webp','metavanguardsprizm.webp','ps5.webp','m28-capa-produto-main.webp','scooter-n5-1.webp','scooter-n7-1.webp','scooter-n77-1.webp','scooter-s20-pro-1.webp','scooter-x1-1.webp','scooter-x18-plus-2.webp','triciclo-eletrico-1.webp','v15-sport-1.webp','v8-pro-s-1.webp','v8-pro-1.webp','x50-action-1.webp','15normal.webp'];
     function fotos() {
         var set = {}; ESCURAS.forEach(function (n) { set[n] = 1; });
         function troca(img) {
             var s = img.getAttribute('src') || '', m = s.match(/^(.*?)img\/(escuro\/)?([^\/?#]+)(.*)$/);
             if (!m) return;
-            var esc = raiz.getAttribute('data-tema') === 'escuro', ja = !!m[2], cx = img.closest('.img-container, .pic');
+            var esc = raiz.getAttribute('data-tema') === 'escuro', ja = !!m[2], cx = img.closest('.img-container, .pic, .b-img');
             if (!ja) img.setAttribute('data-claro', s);
             if (esc && !ja && set[m[3]]) { img.setAttribute('src', m[1] + 'img/escuro/' + m[3] + m[4]); if (cx) cx.classList.add('dk'); }
             else if (!esc && ja && img.getAttribute('data-claro')) { img.setAttribute('src', img.getAttribute('data-claro')); if (cx) cx.classList.remove('dk'); }
             else if (!esc && cx) cx.classList.remove('dk');
             else if (esc && !ja && cx) cx.classList.remove('dk');
         }
-        function todas() { document.querySelectorAll('.img-container img, .pic img').forEach(troca); }
+        function todas() { document.querySelectorAll('.img-container img, .pic img, .b-img img').forEach(troca); }
         var obs = new MutationObserver(function (ms) {
             ms.forEach(function (r) { if (r.type === 'attributes' && r.target.tagName === 'IMG') troca(r.target); });
         });
@@ -79,6 +79,19 @@
             });
         }, { threshold: 0.25 });
         vs.forEach(function (v) { io.observe(v); });
+        // celular: se o navegador barrou o autoplay, tenta de novo quando o vídeo carrega e no primeiro toque/rolagem
+        function tenta() {
+            if (reduz) return;
+            vs.forEach(function (v) {
+                if (v.closest('.vid') || !v.paused) return;
+                var r = v.getBoundingClientRect(), vw = window.innerWidth;
+                if (r.width && r.right > 0 && r.left < vw * 0.75 && r.bottom > 0 && r.top < window.innerHeight) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            });
+        }
+        vs.forEach(function (v) { v.addEventListener('loadeddata', tenta); v.addEventListener('canplay', tenta); });
+        ['touchstart', 'scroll', 'click'].forEach(function (ev) { window.addEventListener(ev, tenta, { passive: true, once: true }); });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) tenta(); });
+        setInterval(tenta, 1500);
     }
     function montar() {
         var b = document.createElement('button');
