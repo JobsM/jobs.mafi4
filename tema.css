@@ -123,3 +123,8 @@ html[data-tema="escuro"] .p-cta--out:hover{background:#241517}
 html[data-tema="escuro"] .p-aviso{background:#1b1113;border-color:#3b2427;color:#f6eeee}
 /* o vídeo dos iPhones 18 funde com o fundo da página nos dois temas (sem caixa visível) */
 .vid video{-webkit-mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 74% 78% at 50% 50%,#000 64%,transparent 100%)}
+
+/* fotos transparentes dos produtos novos: sombra suave no claro, brilho de borda no escuro */
+.img-container img.nova{filter:drop-shadow(0 8px 14px rgba(0,0,0,.16))}
+html[data-tema="escuro"] .img-container img.nova{filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+html[data-tema="escuro"] .img-container img.nova.halo{filter:drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 14px rgba(255,236,200,.22))}
