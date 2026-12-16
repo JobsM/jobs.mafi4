@@ -9,6 +9,22 @@
     function videos() {
         var vs = document.querySelectorAll('.vid video');
         if (!vs.length) return;
+        // celular: usa o vídeo vertical (os 4 iPhones em 2x2). O atributo media do <source> não funciona nos navegadores.
+        var mq = window.matchMedia('(max-width:700px)');
+        function formato() {
+            vs.forEach(function (v) {
+                var h = v.getAttribute('data-h') || (v.querySelector('source') || {}).src, mob = mq.matches;
+                if (!v.getAttribute('data-h')) { v.setAttribute('data-h', h); v.setAttribute('data-ph', v.getAttribute('poster') || ''); }
+                var alvo = mob ? v.getAttribute('data-v') : v.getAttribute('data-h');
+                if (alvo && v.getAttribute('data-atual') !== alvo) {
+                    v.setAttribute('data-atual', alvo); v.setAttribute('src', alvo);
+                    v.setAttribute('poster', mob ? v.getAttribute('data-pv') : v.getAttribute('data-ph'));
+                    v.load();
+                }
+            });
+        }
+        formato();
+        if (mq.addEventListener) mq.addEventListener('change', function () { formato(); sincronizar(); });
         var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         function sincronizar() {
             var esc = raiz.getAttribute('data-tema') === 'escuro';

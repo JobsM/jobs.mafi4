@@ -36,7 +36,7 @@ nav a:hover{color:var(--blue)}
 .hero h1{font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:8px auto 12px;max-width:14ch}
 .hero p{font-size:clamp(16px,1.6vw,20px);color:var(--muted);margin:0 auto 24px;max-width:46ch}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.vid{margin:clamp(8px,2vw,24px) auto 0;max-width:1100px}.vid video{width:100%;height:auto;display:block;aspect-ratio:16/9}@media(max-width:700px){.vid video{aspect-ratio:9/16;max-height:78vh;object-fit:cover}}.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,28px);margin-top:clamp(28px,4vw,48px);padding-bottom:12px}
+.vid{margin:clamp(8px,2vw,24px) auto 0;max-width:1100px}.vid video{width:100%;height:auto;display:block;aspect-ratio:16/9}@media(max-width:700px){.vid video{aspect-ratio:4/5;max-height:none;object-fit:cover}}.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,2vw,28px);margin-top:clamp(28px,4vw,48px);padding-bottom:12px}
 .ph{width:clamp(70px,19vw,230px);aspect-ratio:1/1.35;display:grid;place-items:end center;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 22px 22px rgba(0,0,0,.22))}
 .ph img{width:100%;height:100%;object-fit:contain;object-position:bottom}
 .ph:nth-child(1){animation-delay:-1s;transform:rotate(-6deg)}
@@ -190,12 +190,10 @@ footer .copy{border-top:1px solid #333;margin-top:36px;padding-top:20px;color:#8
   <p>Apple importado e bikes elétricas em Kobrasol, com retirada, entrega e envio para outras cidades.</p>
   <div class="cta"><a class="wa blue" href="https://wa.me/5548984023936?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20iPhone%2018%20Pro%20Max.%20Ainda%20est%C3%A1%20dispon%C3%ADvel%3F" target="_blank" rel="noopener noreferrer">Consultar no WhatsApp</a><a class="wa light" style="border:1px solid var(--line)" href="#apple">Ver aparelhos Apple</a></div>
   <div class="vid">
-    <video class="vid-claro" muted loop playsinline preload="metadata" poster="img/poster-h.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
-      <source src="img/iphones_vertical.mp4" type="video/mp4" media="(max-width:700px)">
+    <video class="vid-claro" data-v="img/iphones_vertical.mp4" data-pv="img/poster-v.jpg" muted loop playsinline preload="metadata" poster="img/poster-h.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
       <source src="img/iphones_horizontal.mp4" type="video/mp4">
     </video>
-    <video class="vid-escuro" muted loop playsinline preload="none" poster="img/poster-h-dark.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
-      <source src="img/iphones_vertical_dark.mp4" type="video/mp4" media="(max-width:700px)">
+    <video class="vid-escuro" data-v="img/iphones_vertical_dark.mp4" data-pv="img/poster-v-dark.jpg" muted loop playsinline preload="none" poster="img/poster-h-dark.jpg" aria-label="iPhone 18 Pro Max nas cores Dark Cherry, Azul claro, Cinza escuro e Prata">
       <source src="img/iphones_horizontal_dark.mp4" type="video/mp4">
     </video>
   </div>
