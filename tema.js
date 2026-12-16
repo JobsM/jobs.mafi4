@@ -5,6 +5,21 @@
     try { var salvo = localStorage.getItem(KEY); if (salvo === 'claro' || salvo === 'escuro') atual = salvo; } catch (e) {}
     raiz.setAttribute('data-tema', atual);
 
+    // Vídeo do topo da home: toca a versão do tema atual e pausa a outra
+    function videos() {
+        var vs = document.querySelectorAll('.vid video');
+        if (!vs.length) return;
+        var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function sincronizar() {
+            var esc = raiz.getAttribute('data-tema') === 'escuro';
+            vs.forEach(function (v) {
+                var ativo = v.classList.contains('vid-escuro') === esc;
+                if (ativo && !reduz) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+            });
+        }
+        new MutationObserver(sincronizar).observe(raiz, { attributes: true, attributeFilter: ['data-tema'] });
+        sincronizar();
+    }
     function montar() {
         var b = document.createElement('button');
         b.type = 'button';
@@ -25,6 +40,7 @@
         });
         pintar();
         document.body.appendChild(b);
+        videos();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();
