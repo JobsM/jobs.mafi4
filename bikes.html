@@ -91,17 +91,89 @@
         .f-info p { margin: 0; }
         @media (max-width: 900px) { .b-conf { grid-template-columns: repeat(2, 1fr); } .b-ped { grid-template-columns: 1fr; } }
         @media (max-width: 560px) { .f-info { grid-template-columns: 1fr; } }
+
+        /* Bikes: destaques e animações */
+        .bx-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 48px 0 40px; }
+        .bx-hero .b-hero { padding: 0; }
+        .bx-selo { display: inline-block; border: 1px solid var(--border, #d2d2d7); border-radius: 999px; padding: 4px 14px; font-size: 13px; font-weight: 600; color: var(--text, #1d1d1f); margin-bottom: 16px; }
+        .bx-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .bx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #1d1d1f; background: #1d1d1f; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+        .bx-btn--claro { background: #fff; color: var(--text, #1d1d1f); }
+        .b-wrap a:focus-visible { outline: 3px solid #1d1d1f; outline-offset: 3px; }
+        .bx-sparkles { position: relative; display: inline-block; }
+        .bx-spark { position: absolute; width: 16px; height: 16px; fill: #86868b; pointer-events: none; opacity: 0; animation: bx-spark 2s ease-in-out infinite; }
+        @keyframes bx-spark { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+        @property --bx-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+        .bx-beam { position: relative; background: #fff; border: 1px solid var(--border, #e5e5e5); border-radius: 24px; padding: 24px; text-align: center; }
+        .bx-beam::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 2px; pointer-events: none;
+            background: conic-gradient(from var(--bx-a), transparent 0 70%, #86868b 85%, #1d1d1f 95%, transparent 98%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: bx-beam 5s linear infinite; }
+        @keyframes bx-beam { to { --bx-a: 360deg; } }
+        .bx-beam .b-img { background: transparent; padding: 0; } .bx-beam img { display: block; width: 100%; height: 260px; object-fit: contain; }
+        .bx-beam strong { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.03em; margin: 12px 0 2px; color: var(--text, #1d1d1f); }
+        .bx-beam span { display: block; font-size: 14px; color: var(--muted, #6e6e73); margin-bottom: 16px; }
+        .bx-beam .bx-btn { width: 100%; }
+        .bx-marquee { overflow: hidden; border-block: 1px solid var(--border, #e5e5e5); padding: 14px 0; margin-bottom: 40px; }
+        .bx-track { display: flex; width: max-content; animation: bx-run 32s linear infinite; }
+        .bx-marquee:hover .bx-track { animation-play-state: paused; }
+        .bx-track ul { display: flex; list-style: none; margin: 0; padding: 0; }
+        .bx-track li { white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--text, #1d1d1f); }
+        .bx-track li::after { content: "•"; margin: 0 28px; color: #86868b; }
+        @keyframes bx-run { to { transform: translateX(-50%); } }
+        .bx-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; text-align: center; }
+        .bx-nums strong { display: block; font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -.04em; color: var(--text, #1d1d1f); font-variant-numeric: tabular-nums; }
+        .bx-nums div > span { font-size: 14px; color: var(--muted, #6e6e73); }
+        .bx-sec { margin-top: 56px; }
+        .bx-sec h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.1; color: var(--text, #1d1d1f); margin: 0 0 16px; }
+        .bx-sec p { color: var(--muted, #6e6e73); line-height: 1.6; margin: 0; }
+        .bx-passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; list-style: none; padding: 0; margin: 0 0 14px; }
+        .bx-passos li { background: var(--surface, #f5f5f7); border-radius: 18px; padding: 20px; }
+        .bx-passos b { display: block; color: var(--text, #1d1d1f); margin-bottom: 4px; }
+        .bx-passos span { font-size: 14px; color: var(--muted, #6e6e73); }
+        .bx-final { text-align: center; background: #1d1d1f; border-radius: 24px; padding: 40px 20px; }
+        .bx-final h2 { color: #fff; }
+        .bx-final p { color: #d2d2d7; }
+        .bx-final .bx-btns { justify-content: center; }
+        .bx-final .bx-btn { background: #fff; border-color: #fff; color: var(--text, #1d1d1f); }
+        #modelos, #oficina, #comprar, #local, #nao-achou { scroll-margin-top: calc(var(--topo, 130px) + 16px); }
+        .bx-btn--claro { background: transparent; border-color: var(--text, #1d1d1f); }
+        .bx-beam, .bx-passos li { background: var(--surface, #f5f5f7); }
+        html[data-tema="escuro"] .bx-btn { background: #b3162b; border-color: #b3162b; color: #fff; }
+        html[data-tema="escuro"] .bx-btn--claro { background: transparent; border-color: #5a3a3d; color: #f6eeee; }
+        html[data-tema="escuro"] .bx-spark { fill: #f0c35a; }
+        html[data-tema="escuro"] .bx-beam::before { background: conic-gradient(from var(--bx-a), transparent 0 70%, #b3162b 85%, #f0c35a 95%, transparent 98%); }
+        html[data-tema="escuro"] .bx-final { background: #1b1113; border: 1px solid #3b2427; }
+        .pg-bikes .logo-bikes { display: block; height: 46px; width: auto; max-width: 100%; }
+        /* Natal mais discreto só nesta página: sem medalhões e trenó sobre o conteúdo */
+        .pg-bikes .natal-neve img, .pg-bikes .natal-treno { display: none; }
+        .pg-bikes .natal-neve i:nth-of-type(n+17) { display: none; }
+        .pg-bikes .bx-final a:focus-visible { outline-color: #fff; }
+        html[data-tema="escuro"] .pg-bikes .b-ped small { color: #f0c35a; }
+        .bx-pausa { display: block; margin: -32px 0 32px auto; min-height: 44px; padding: 0 8px; background: none; border: 0; font: 500 13px Inter, sans-serif; color: var(--muted, #6e6e73); text-decoration: underline; cursor: pointer; }
+        .bx-pausa:focus-visible { outline: 3px solid var(--text, #1d1d1f); }
+        .bx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .bx-off, .bx-off::before, .bx-off *, .bx-parado .bx-track, .bx-parado .bx-spark, .bx-parado .bx-beam::before, .bx-parado .natal-neve *, .bx-parado .natal-luzes::before, .bx-parado .natal-luzes::after { animation-play-state: paused !important; }
+        .bx-vazio { margin: 0 0 24px; color: var(--muted, #6e6e73); }
+        @media (max-width: 600px) { .pg-bikes .logo-bikes { height: 36px; } .pg-bikes .logo-container { height: 36px; } .pg-bikes .header-top { padding: 8px 16px; gap: 8px; justify-content: center; } .pg-bikes .header-bottom { padding: 6px 12px; gap: 4px 16px; } .pg-bikes .header-bottom a { padding: 3px 0; } .bx-nums { gap: 8px; } .bx-nums div > span { font-size: 12px; display: block; } }
+        @media (prefers-reduced-motion: reduce) { .bx-pausa { display: none; } .pg-bikes .tema-btn .tm-sun .tm-rays { animation: none; } }
+        @media (max-width: 800px) { .bx-hero { grid-template-columns: 1fr; padding-top: 32px; } .bx-passos { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) {
+            .bx-spark, .bx-beam::before, .bx-track { animation: none; }
+            .bx-spark { opacity: .7; }
+            .bx-track { width: auto; } .bx-track ul { flex-wrap: wrap; justify-content: center; } .bx-track ul + ul { display: none; } .bx-track li:nth-child(n+6) { display: none; }
+        }
     </style>
 <script src="tema.js"></script>
 <link rel="stylesheet" href="tema.css">
 </head>
-<body>
+<body class="pg-bikes">
 
     <header id="header">
         <div class="header-top">
             <div class="logo-container">
                 <a href="index.html" class="logo-link">
-                    <h1 class="brand-logo-title">Steve Mobile</h1>
+                    <img class="logo-bikes" src="./img/steve-mobile-logo-header.webp" alt="Steve Mobile Bicicletas Elétricas" width="337" height="71">
                 </a>
             </div>
             <div class="search-box">
@@ -122,12 +194,30 @@
     </header>
 
     <main class="b-wrap">
-        <div class="b-hero">
-            <h1>Menos esforço. Mais caminho.</h1>
-            <p>Temos oficina própria especializada e peças de reposição.</p>
+        <div class="bx-hero">
+            <div class="b-hero">
+                <span class="bx-selo">Kobrasol · São José/SC</span>
+                <h1>Menos esforço. <span class="bx-sparkles" id="bx-sparkles">Mais caminho.</span></h1>
+                <p>Temos oficina própria especializada e peças de reposição.</p>
+                <div class="bx-btns">
+                    <a class="bx-btn" href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Quero%20saber%20sobre%20as%20bikes%20el%C3%A9tricas." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+                    <a class="bx-btn bx-btn--claro" href="#modelos">Ver modelos</a>
+                </div>
+            </div>
+            <div class="bx-beam">
+                <a class="b-img" href="v40.html"><img src="./img/v40-1.webp" alt="V40 Pro, ver detalhes" width="400" height="400"></a>
+                <strong>Em até 36x</strong>
+                <span>Financiamento para a sua bike elétrica</span>
+                <a class="bx-btn" href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Quero%20simular%20uma%20bike%20em%20at%C3%A9%2036x." target="_blank" rel="noopener noreferrer">Simular no WhatsApp</a>
+            </div>
         </div>
 
-        <div class="b-grade">
+        <p class="bx-sr">Bikes elétricas, oficina própria, Kobrasol, até 36x e atendimento no WhatsApp.</p>
+        <div class="bx-marquee" aria-hidden="true"><div class="bx-track"><ul><li>Bikes elétricas</li><li>Oficina própria</li><li>Kobrasol</li><li>Até 36x</li><li>Atendimento no WhatsApp</li><li>Bikes elétricas</li><li>Oficina própria</li><li>Kobrasol</li><li>Até 36x</li><li>Atendimento no WhatsApp</li></ul><ul><li>Bikes elétricas</li><li>Oficina própria</li><li>Kobrasol</li><li>Até 36x</li><li>Atendimento no WhatsApp</li><li>Bikes elétricas</li><li>Oficina própria</li><li>Kobrasol</li><li>Até 36x</li><li>Atendimento no WhatsApp</li></ul></div></div>
+        <button type="button" class="bx-pausa" aria-pressed="false">Pausar animações</button>
+
+        <p class="bx-vazio" role="status" hidden>Nenhum modelo com esse nome. <a href="#nao-achou">Peça sob encomenda</a>.</p>
+        <div class="b-grade" id="modelos">
                 <a class="b-card" href="v8-pro.html">
                     <span class="b-img"><img src="./img/v8-pro-1.webp" alt="V8 Pro" loading="lazy" width="400" height="400"></span>
                     <span class="b-body">
@@ -294,12 +384,28 @@
                 </div>
         </div>
 
-        <div class="b-conf" aria-label="Diferenciais Steve Mobile">
+        <div class="bx-nums">
+            <div><strong><span data-cont="36">36</span>x</strong><span>de financiamento, no máximo</span></div>
+            <div><strong data-cont="15" id="bx-modelos">15</strong><span>modelos disponíveis no site</span></div>
+            <div><strong>1 ano</strong><span>de garantia nas bikes elétricas</span></div>
+        </div>
+
+        <div class="b-conf" id="oficina" aria-label="Diferenciais Steve Mobile">
             <div><b>Oficina própria</b><span>Manutenção e peças de reposição com quem vende a bike.</span></div>
             <div><b>Financiamento em até 36x</b><span>Pix, dinheiro, débito e crédito. Fale no WhatsApp.</span></div>
             <div><b>Garantia de 1 ano</b><span>Em todas as bikes elétricas.</span></div>
             <div><b>Retirada, entrega e envio</b><span>Retire na loja ou receba em outras cidades.</span></div>
         </div>
+
+        <section class="bx-sec" id="comprar">
+            <h2>Como comprar em até 36x</h2>
+            <ol class="bx-passos">
+                <li><b>1. Escolha o modelo</b><span>Veja os detalhes de cada bike aqui no site.</span></li>
+                <li><b>2. Simule no WhatsApp</b><span>A gente passa as opções de financiamento.</span></li>
+                <li><b>3. Receba sua bike</b><span>Retire na loja ou receba por entrega ou envio.</span></li>
+            </ol>
+            <p>Condições e aprovação do financiamento sob consulta.</p>
+        </section>
 
         <section class="b-ped" id="nao-achou">
             <div><small>Sob encomenda</small><h2>Não achou a bike que quer? A gente consegue pra você.</h2><p>Diga o modelo que você procura e a gente traz pra você. A mensagem vai direto pro nosso WhatsApp.</p></div>
@@ -310,6 +416,18 @@
                 <input id="p-nome" name="nome" autocomplete="given-name">
                 <button type="submit">Pedir no WhatsApp</button>
             </form>
+        </section>
+
+        <section class="bx-sec" id="local">
+            <h2>Onde estamos, no Kobrasol</h2>
+            <p>Koesa, 430 · Kobrasol · São José/SC<br>Seg a sex, 9h às 19h · Sáb, 9h às 17h<br>Fora do horário, domingos e feriados: com hora marcada.</p>
+            <div class="bx-btns"><a class="bx-btn bx-btn--claro" href="https://www.google.com/maps/search/?api=1&amp;query=Koesa%2C+430+Kobrasol+S%C3%A3o+Jos%C3%A9+SC" target="_blank" rel="noopener noreferrer">Abrir no mapa</a></div>
+        </section>
+
+        <section class="bx-sec bx-final">
+            <h2>Bora escolher a sua?</h2>
+            <p>Tire suas dúvidas direto com a Steve Mobile.</p>
+            <div class="bx-btns"><a class="bx-btn" href="https://wa.me/5548984023936?text=Ol%C3%A1!%20Quero%20escolher%20uma%20bike." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a></div>
         </section>
     </main>
 
@@ -337,5 +455,50 @@
 
 <script src="pedido.js"></script>
 <script src="natal.js"></script>
+<script>
+(function () {
+    var host = document.getElementById('bx-sparkles');
+    [[-5, -8], [102, -6], [102, 74]].forEach(function (p, i) {
+        host.insertAdjacentHTML('beforeend', '<svg class="bx-spark" aria-hidden="true" viewBox="0 0 20 20" style="left:' + p[0] + '%;top:' + p[1] + '%;animation-delay:' + i * 0.35 + 's"><path d="M10 0l2.3 7.7L20 10l-7.7 2.3L10 20l-2.3-7.7L0 10l7.7-2.3z"/></svg>');
+    });
+    // conta os modelos da própria grade, sem os esgotados
+    var total = document.querySelectorAll('#modelos .b-card:not(.is-esgotado)').length;
+    // pausa o que está fora da tela
+    if ('IntersectionObserver' in window) {
+        var vis = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { e.target.classList.toggle('bx-off', !e.isIntersecting); });
+        });
+        document.querySelectorAll('.bx-marquee, .bx-beam, .bx-sparkles').forEach(function (el) { vis.observe(el); });
+    }
+    var pausa = document.querySelector('.bx-pausa');
+    pausa.addEventListener('click', function () {
+        var p = document.body.classList.toggle('bx-parado');
+        pausa.setAttribute('aria-pressed', p);
+        pausa.textContent = p ? 'Retomar animações' : 'Pausar animações';
+    });
+    // links internos param abaixo do cabeçalho fixo
+    var topo = document.getElementById('header');
+    function medir() { document.documentElement.style.setProperty('--topo', topo.offsetHeight + 'px'); }
+    medir(); addEventListener('resize', medir); addEventListener('load', medir);
+    // busca do cabeçalho filtra a grade desta página
+    var busca = document.getElementById('input-busca'), cards = document.querySelectorAll('#modelos .b-card'), vazio = document.querySelector('.bx-vazio');
+    function limpa(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+    function filtra() {
+        var q = limpa(busca.value), n = 0;
+        cards.forEach(function (c) {
+            var ok = limpa(c.querySelector('.b-nome').textContent).indexOf(q) > -1;
+            c.style.display = ok ? '' : 'none'; if (ok) n++;
+        });
+        vazio.hidden = n > 0;
+    }
+    function ir() { filtra(); document.getElementById('modelos').scrollIntoView(); }
+    busca.addEventListener('input', filtra);
+    busca.addEventListener('keydown', function (e) { if (e.key === 'Enter') ir(); });
+    document.querySelector('.search-btn').addEventListener('click', ir);
+    var m = document.getElementById('bx-modelos');
+    m.textContent = total;
+    m.setAttribute('data-cont', total);
+})();
+</script>
 </body>
 </html>
