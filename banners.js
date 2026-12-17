@@ -63,5 +63,49 @@
         view.addEventListener('mouseleave', function () { hover = false; });
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { var v = video(i); if (v && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } });
+    /* Arrastar os banners: dedo no celular, mouse no PC. Rolagem vertical da página continua livre (touch-action: pan-y). */
+    function vai(n) {                         // anda para o banner n (aceita -1 e N-1 com volta invisível)
+        parar(); ++gen;
+        if (n < 0) { pos(N - 1, false); mostra(N - 2); return; }
+        if (n >= N - 1) { i = N - 1; pos(i, true); timer = setTimeout(function () { mostra(0, false, DUR - 400); }, 400); return; }
+        mostra(n);
+    }
+    var x0 = 0, y0 = 0, dx = 0, arrasto = false, decidido = false, ativo = false, moveu = false, larg = 1, pid = null;
+    view.style.touchAction = 'pan-y';
+    [].forEach.call(view.querySelectorAll('img,a'), function (el) { el.setAttribute('draggable', 'false'); });
+    view.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    view.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        ativo = true; decidido = false; arrasto = false; moveu = false; dx = 0; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId;
+        larg = view.clientWidth || 1;
+    });
+    view.addEventListener('pointermove', function (e) {
+        if (!ativo || e.pointerId !== pid) return;
+        var mx = e.clientX - x0, my = e.clientY - y0;
+        if (!decidido) {
+            if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+            decidido = true; arrasto = Math.abs(mx) > Math.abs(my);
+            if (!arrasto) { ativo = false; return; }
+            parar(); ++gen; try { view.setPointerCapture(pid); } catch (er) {}
+            view.classList.add('arrastando');
+        }
+        if (!arrasto) return;
+        e.preventDefault(); moveu = true; dx = mx;
+        track.style.transition = 'none';
+        track.style.transform = 'translate3d(calc(' + (-i * 100 / N) + '% + ' + dx + 'px),0,0)';
+    });
+    function solta(e) {
+        if (!ativo || (e && e.pointerId !== pid)) return;
+        ativo = false; view.classList.remove('arrastando');
+        if (!arrasto) return;
+        track.style.transition = '';
+        var lim = Math.min(80, larg * 0.15);
+        if (dx < -lim) vai(i + 1); else if (dx > lim) vai(i - 1); else mostra(i);
+    }
+    view.addEventListener('pointerup', solta);
+    view.addEventListener('pointercancel', solta);
+    view.addEventListener('click', function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    dots.forEach(function (d, k) { d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.addEventListener('click', function () { vai(k); }); });
+
     pos(0, false); mostra(0, true);
 })();

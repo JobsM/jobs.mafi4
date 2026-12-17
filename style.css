@@ -1483,7 +1483,7 @@ body {
 
 
 /* cabeçalho do catálogo: ordem e alinhamento */
-.catalogo-header .catalogo-sub { margin-bottom: 10px; }
+.catalogo-header .catalogo-sub { margin-bottom: 40px; }
 .catalogo-header .oficina-line { display: inline-flex; margin: 0 auto 40px; }
 
 /* banner: uma imagem */

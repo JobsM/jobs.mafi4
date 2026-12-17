@@ -54,7 +54,7 @@ html[data-tema="escuro"] .strip{border-bottom-color:#3b2427;color:#cdbdbd}
 html[data-tema="escuro"] .mgrp span+span::before{background:#f0c35a}
 html[data-tema="escuro"] .trust{background:#150d0f;border-bottom-color:#3b2427}
 html[data-tema="escuro"] .air{background:#150d0f;border-color:#3b2427}
-html[data-tema="escuro"] .air img{background:#fafafc;border-radius:24px;padding:clamp(10px,2vw,24px)}
+html[data-tema="escuro"] .air img{background:transparent;border-radius:0;padding:0;mix-blend-mode:lighten}
 html[data-tema="escuro"] .duo .pair img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(240,195,90,.10))}
 html[data-tema="escuro"] .rev{background:#1b1113;border-color:#3b2427}
 html[data-tema="escuro"] .gbtn a{border-color:#5a3a3d;color:#f6eeee}
@@ -193,3 +193,38 @@ html[data-tema="escuro"] .b-conf span,html[data-tema="escuro"] .b-ped p{color:#b
 html[data-tema="escuro"] .b-ped{background:#1b1113}
 html[data-tema="escuro"] .b-ped textarea,html[data-tema="escuro"] .b-ped input{background:#0e0809;border-color:#4a2d30;color:#f6eeee}
 html[data-tema="escuro"] .f-info,html[data-tema="escuro"] .f-info h4{color:#d8cccd}
+
+/* logo Steve Jobs Imports (img/logo-sji-*.webp): versao clara/escura por tema */
+.logo-img{display:block;height:44px;width:auto;max-width:none}
+.logo-clr{display:none}
+html[data-tema="claro"] .logo-esc{display:none}
+html[data-tema="claro"] .logo-clr{display:block}
+.brand .logo-img{margin-bottom:3px;align-self:flex-start;flex:none}
+.brand-logo-title .logo-img{height:48px}
+/* cabecalho do catalogo e escuro nos dois temas: sempre logo de letra branca */
+html[data-tema] .brand-logo-title .logo-esc{display:block}
+html[data-tema] .brand-logo-title .logo-clr{display:none}
+@media (max-width:700px){.logo-img{height:34px}.brand-logo-title .logo-img{height:38px}}
+
+/* titulo do catalogo decorado: estrelinhas douradas + filete com brilho */
+.catalogo-titulo{position:relative;display:table;margin-left:auto;margin-right:auto;padding:0 40px 14px;background:linear-gradient(90deg,transparent,#d4a437 30%,#ffe7a8 50%,#d4a437 70%,transparent) center bottom/70% 2px no-repeat}
+.catalogo-titulo::before,.catalogo-titulo::after{content:"\2726";position:absolute;top:50%;transform:translateY(-62%);font-size:.42em;color:#d4a437;text-shadow:0 0 8px rgba(255,210,120,.6)}
+.catalogo-titulo::before{left:4px}
+.catalogo-titulo::after{right:4px}
+html[data-tema="escuro"] .catalogo-titulo{color:#fff6ea;text-shadow:0 0 22px rgba(212,164,55,.18)}
+html[data-tema="claro"] .catalogo-titulo::before,html[data-tema="claro"] .catalogo-titulo::after{color:#b8860b;text-shadow:none}
+@media (max-width:700px){.catalogo-titulo{padding:0 30px 12px}}
+@media (prefers-reduced-motion:no-preference){.catalogo-titulo::before,.catalogo-titulo::after{animation:tit-brilho 3.2s ease-in-out infinite}.catalogo-titulo::after{animation-delay:-1.6s}}
+@keyframes tit-brilho{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* banners: sem botao de play nativo (iOS em modo economia/sem autoplay). Uma regra por pseudo-elemento: se o navegador nao conhece um, so aquela regra cai */
+video.bn-video::-webkit-media-controls{display:none!important}
+video.bn-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video.bn-video::-webkit-media-controls-overlay-play-button{display:none!important}
+video.bn-video::-webkit-media-controls-panel{display:none!important}
+video.bn-video::-webkit-media-controls-play-button{display:none!important}
+video.bn-video{pointer-events:none}
+img.bn-poster{pointer-events:none}
+.bn-view{cursor:grab;-webkit-user-select:none;user-select:none}
+.bn-view.arrastando{cursor:grabbing}
+.bn-view.arrastando a{pointer-events:none}
