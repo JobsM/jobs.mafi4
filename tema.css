@@ -217,6 +217,14 @@ html[data-tema="claro"] .catalogo-titulo::before,html[data-tema="claro"] .catalo
 @media (prefers-reduced-motion:no-preference){.catalogo-titulo::before,.catalogo-titulo::after{animation:tit-brilho 3.2s ease-in-out infinite}.catalogo-titulo::after{animation-delay:-1.6s}}
 @keyframes tit-brilho{0%,100%{opacity:.55}50%{opacity:1}}
 
-/* banners: sem botao de play nativo (iOS em modo economia/sem autoplay) */
-video.bn-video::-webkit-media-controls,video.bn-video::-webkit-media-controls-start-playback-button,video.bn-video::-webkit-media-controls-overlay-play-button,video.bn-video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
+/* banners: sem botao de play nativo (iOS em modo economia/sem autoplay). Uma regra por pseudo-elemento: se o navegador nao conhece um, so aquela regra cai */
+video.bn-video::-webkit-media-controls{display:none!important}
+video.bn-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video.bn-video::-webkit-media-controls-overlay-play-button{display:none!important}
+video.bn-video::-webkit-media-controls-panel{display:none!important}
+video.bn-video::-webkit-media-controls-play-button{display:none!important}
 video.bn-video{pointer-events:none}
+img.bn-poster{pointer-events:none}
+.bn-view{cursor:grab;-webkit-user-select:none;user-select:none}
+.bn-view.arrastando{cursor:grabbing}
+.bn-view.arrastando a{pointer-events:none}

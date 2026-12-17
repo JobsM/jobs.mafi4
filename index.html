@@ -391,9 +391,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 <script src="pedido.js"></script>
 <script src="banners.js"></script>
 <script src="natal.js"></script>
-<script>/* banners: tenta tocar o video; se o aparelho bloquear, fica o poster, sem botao de play */
-(function(){var vs=[].slice.call(document.querySelectorAll('video.bn-video'));function t(){vs.forEach(function(v){v.muted=true;v.controls=false;var p=v.play();if(p&&p.catch)p.catch(function(){});});}
-vs.forEach(function(v){v.removeAttribute('controls');v.setAttribute('disablepictureinpicture','');v.setAttribute('disableremoteplayback','');});t();
-['touchstart','scroll','click'].forEach(function(e){addEventListener(e,t,{once:true,passive:true});});})();</script>
+<script>/* banners: tenta tocar o video; se o aparelho bloquear (modo economia etc.), troca o video pela imagem do poster: assim nunca aparece botao de play */
+(function(){var vs=[].slice.call(document.querySelectorAll('video.bn-video'));
+function poster(v){if(v.dataset.trocado)return;v.dataset.trocado=1;var im=document.createElement('img');im.className='bn-video bn-poster';im.alt='';im.src=v.getAttribute('poster');if(v.getAttribute('style'))im.setAttribute('style',v.getAttribute('style'));im.setAttribute('draggable','false');v.parentNode.insertBefore(im,v);v.pause();v.remove();}
+vs.forEach(function(v){v.muted=true;v.defaultMuted=true;v.controls=false;v.removeAttribute('controls');v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('disablepictureinpicture','');v.setAttribute('disableremoteplayback','');v.setAttribute('x-webkit-airplay','deny');
+var p=v.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')poster(v);});
+v.addEventListener('playing',function(){v.dataset.tocou=1;});});
+setTimeout(function(){vs.forEach(function(v){if(v.isConnected&&!v.dataset.tocou&&v.readyState>=2&&v.paused){var q=v.play();if(q&&q.then)q.then(function(){v.dataset.tocou=1;}).catch(function(){poster(v);});}});},2500);})();</script>
 </body>
 </html>
