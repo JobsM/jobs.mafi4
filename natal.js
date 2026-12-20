@@ -7,7 +7,7 @@
 (function () {
     var ATIVO = true;
     var ATE = '2027-01-07';          // some automaticamente a partir deste dia
-    var TEXTO = 'Boas festas! Presentes de Natal com 1 ano de garantia e cartão em até 24x.';
+    var TEXTO = 'Boas festas! Presentes de Natal com condições especiais no WhatsApp.';
     var CONTAGEM = true;             // contagem regressiva até 25/12 na faixa do topo
     var NEVE = true;                 // flocos leves caindo
     var FUNKO = 'img/funko-neve.webp'; // medalhão do Funko caindo junto com a neve ('' desliga só o Funko)

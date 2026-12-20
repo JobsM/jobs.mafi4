@@ -228,3 +228,25 @@ img.bn-poster{pointer-events:none}
 .bn-view{cursor:grab;-webkit-user-select:none;user-select:none}
 .bn-view.arrastando{cursor:grabbing}
 .bn-view.arrastando a{pointer-events:none}
+
+/* ===== FAQ (GEO) com luz ambiente leve ===== */
+.faq{position:relative;isolation:isolate;max-width:820px;margin:64px auto 40px;padding:8px 20px}
+.faq small{display:block;font-weight:700;font-size:13px;color:#b3162b}
+.faq h2{margin:6px 0 18px;font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.03em;color:#1d1d1f}
+.faq details{border-top:1px solid rgba(0,0,0,.12);padding:0}
+.faq details:last-of-type{border-bottom:1px solid rgba(0,0,0,.12)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 34px 16px 0;font-weight:600;font-size:16px;line-height:1.35;position:relative;color:#1d1d1f}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400;color:#b3162b;transition:transform .25s ease}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0;padding:0 34px 18px 0;color:#555;line-height:1.6;font-size:15.5px}
+.faq::before{content:"";position:absolute;inset:-30px 0;z-index:-1;pointer-events:none;opacity:.55;
+ background:radial-gradient(38% 46% at 18% 28%,rgba(179,22,43,.16),transparent 70%),radial-gradient(34% 42% at 84% 74%,rgba(240,195,90,.14),transparent 70%);
+ animation:faq-luz 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes faq-luz{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+html[data-tema="escuro"] .faq::before{opacity:1;background:radial-gradient(38% 46% at 18% 28%,rgba(224,34,58,.30),transparent 70%),radial-gradient(34% 42% at 84% 74%,rgba(240,195,90,.20),transparent 70%)}
+html[data-tema="escuro"] .faq h2,html[data-tema="escuro"] .faq summary{color:#f6eeee}
+html[data-tema="escuro"] .faq small,html[data-tema="escuro"] .faq summary::after{color:#f0c35a}
+html[data-tema="escuro"] .faq details{border-color:rgba(255,255,255,.14)}
+html[data-tema="escuro"] .faq details p{color:#c9bcbe}
+@media(prefers-reduced-motion:reduce){.faq::before{animation:none}.faq summary::after{transition:none}}
